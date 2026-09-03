@@ -217,6 +217,17 @@
   }
   .pending-note svg{ flex-shrink:0; margin-top:1px; }
 
+  /* Aviso importante */
+  .aviso-importante{
+    display:flex; gap:14px; align-items:flex-start; background: var(--card); border:1.5px solid var(--clay);
+    border-radius: var(--radius); padding:20px 22px; margin:28px 0; box-shadow: var(--shadow);
+  }
+  .aviso-importante svg{ flex-shrink:0; color: var(--clay); margin-top:2px; }
+  .aviso-importante h3{ font-family:'Fraunces',serif; font-weight:600; font-size:16px; color: var(--clay); margin:0 0 8px; }
+  .aviso-importante p{ font-size:13.5px; color: var(--ink-soft); margin:0 0 8px; line-height:1.6; }
+  .aviso-importante p:last-child{ margin-bottom:0; }
+  .footer-aviso-link{ background:none; border:none; color: var(--ink-soft); font-size:12.5px; text-decoration:underline; cursor:pointer; padding:0; font-family:'Karla',sans-serif; }
+
   /* Gráfica GAPA interactiva */
   .gapa-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(150px,1fr)); gap:12px; margin-top:22px; }
   .gapa-item{
@@ -478,7 +489,7 @@
     <div class="hero">
       <p class="hero-eyebrow">Diplomatura en Promoción y Gestión de la Salud Comunitaria</p>
       <h1>Una biblioteca que crece con cada taller</h1>
-      <p class="lead">Un espacio de consulta y aprendizaje para promotoras de salud comunitaria. Buscá un tema o entrá a la biblioteca para recorrer los talleres.</p>
+      <p class="lead">Un espacio de consulta y aprendizaje para promotoras y promotores de salud comunitaria. Buscá un tema o entrá a la biblioteca para recorrer los talleres.</p>
 
       <form class="searchbox" id="searchForm" role="search">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -487,6 +498,16 @@
         <button type="submit">Buscar</button>
       </form>
       <div id="search-results" aria-live="polite"></div>
+    </div>
+
+    <div class="aviso-importante" id="aviso-importante">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+      <div>
+        <h3>Aviso importante</h3>
+        <p>La información de esta biblioteca tiene una finalidad educativa y bibliográfica: acompaña la formación de las promotoras y los promotores de salud de la diplomatura.</p>
+        <p>No reemplaza la consulta, evaluación, diagnóstico ni tratamiento de un profesional de la salud. Ante una situación de salud puntual, siempre conviene consultar con el equipo o profesional correspondiente.</p>
+        <p>Usá este material como apoyo para el estudio y la formación, teniendo en cuenta que los conocimientos y las recomendaciones pueden actualizarse con el tiempo.</p>
+      </div>
     </div>
 
     <div class="section-head">
@@ -535,9 +556,9 @@
         <a class="mod-chip" href="#sec-inseguridad">Inseguridad alimentaria</a>
         <a class="mod-chip" href="#sec-soberania">Soberanía alimentaria</a>
         <a class="mod-chip" href="#sec-politicas">Políticas públicas</a>
-        <a class="mod-chip" href="#sec-rol-promotora">Rol de la promotora</a>
+        <a class="mod-chip" href="#sec-rol-promotora">Rol de la promotora y el promotor</a>
         <a class="mod-chip" href="#sec-plato">Armá tu plato</a>
-        <a class="mod-chip" href="#sec-promotora">Pensalo como promotora</a>
+        <a class="mod-chip" href="#sec-promotora">Pensalo como promotora o promotor</a>
         <a class="mod-chip" href="#sec-glosario">Glosario</a>
         <a class="mod-chip" href="#sec-fuentes-mod">Fuentes</a>
       </div>
@@ -548,14 +569,7 @@
       <p class="mod-eyebrow">Guías alimentarias</p>
       <h3>GAPA: Guías Alimentarias para la Población Argentina</h3>
       <p class="body">Las GAPA son la guía oficial de alimentación de Argentina, publicada por el Ministerio de Salud de la Nación. Es una guía para comer de forma variada, moderada y armónica, pensada para toda la población. Incluye a todos los alimentos que deberían aparecer a lo largo de las cuatro comidas del día: desayuno, almuerzo, merienda y cena.</p>
-      <p class="body">No es una lista de alimentos "permitidos" y "prohibidos": es una orientación para pensar la alimentación de cada día. Como promotora, te sirve como respaldo oficial para conversar sobre alimentación con una familia o una comunidad.</p>
-
-      <div class="grafica-oficial-wrap">
-        <img src="gapa-grafica-oficial.jpg" alt="Gráfica de la Alimentación Saludable, con los grupos de alimentos organizados según las Guías Alimentarias para la Población Argentina" class="grafica-oficial-img">
-        <p class="grafica-caption">Gráfica de la Alimentación Saludable — Guías Alimentarias para la Población Argentina</p>
-        <p class="grafica-fuente">Fuente: Guías Alimentarias para la Población Argentina (GAPA), fuente oficial.</p>
-        <a class="btn-ghost" href="guia-gapa-manual-aplicacion.pdf" target="_blank" style="text-decoration:none; display:inline-block; margin-top:8px;">Consultar la guía original</a>
-      </div>
+      <p class="body">No es una lista de alimentos "permitidos" y "prohibidos": es una orientación para pensar la alimentación de cada día. Como promotora o promotor, te sirve como respaldo oficial para conversar sobre alimentación con una familia o una comunidad.</p>
 
       <p class="body" style="margin-top:24px;">Tocá cada grupo para explorarlo con más detalle:</p>
       <div class="gapa-grid" id="gapaGrid"></div>
@@ -781,7 +795,7 @@
           <li>¿Todas las personas tienen las mismas posibilidades de acceder a una alimentación saludable?</li>
           <li>¿Qué factores pueden dificultar el acceso a los alimentos?</li>
           <li>¿Qué situaciones observamos en nuestra comunidad?</li>
-          <li>¿Qué puede hacer una promotora de salud frente a estas situaciones?</li>
+          <li>¿Qué puede hacer una promotora o un promotor de salud frente a estas situaciones?</li>
         </ul>
       </div>
       <p class="section-source">Fuentes de esta información: <a href="https://www.argentina.gob.ar/desarrollosocial/inclusionsocial/promotoras-y-promotores-de-una-alimentacion-sana-segura-y-soberana" target="_blank">Módulo 1: Derecho a una alimentación sana, segura y soberana — Ministerio de Desarrollo Social de la Nación ↗</a></p>
@@ -884,7 +898,7 @@
     <!-- ROL DE LA PROMOTORA -->
     <div class="mod-section" id="sec-rol-promotora">
       <p class="mod-eyebrow">Formación específica</p>
-      <h3>¿Qué puede hacer una promotora de salud?</h3>
+      <h3>¿Qué puede hacer una promotora o un promotor de salud?</h3>
       <p class="body">El Estado nacional cuenta con un programa de formación específico para promotoras y promotores de una alimentación sana, segura y soberana. Según ese material, el rol no consiste solamente en transmitir indicaciones sobre qué comer, sino en:</p>
       <div class="reflect-box">
         <ul>
@@ -968,8 +982,8 @@
 
     <!-- MODO PROMOTORA -->
     <div class="mod-section" id="sec-promotora">
-      <p class="mod-eyebrow">Modo promotora de salud</p>
-      <h3>Ahora pensalo como promotora</h3>
+      <p class="mod-eyebrow">Modo promotoras y promotores de salud</p>
+      <h3>Ahora pensalo como promotora o promotor</h3>
       <div class="promotora-card">
         <p class="sit">"Una familia te cuenta que muchas veces no puede comprar frutas y verduras porque son demasiado caras." ¿Cómo abordarías esta situación?</p>
         <button class="promotora-opt" data-opt="1">Explicarles que las frutas y verduras son importantes y que traten de comprarlas igual.</button>
@@ -1062,7 +1076,7 @@
         <a class="mod-chip" href="#sec-sex-actividad-transmision">¿Cómo se transmite?</a>
         <a class="mod-chip" href="#sec-sex-quiz">Identificá la información</a>
         <a class="mod-chip" href="#sec-sex-consejeria">Consejería</a>
-        <a class="mod-chip" href="#sec-sex-promotora">Situaciones para promotoras</a>
+        <a class="mod-chip" href="#sec-sex-promotora">Situaciones para promotoras y promotores</a>
         <a class="mod-chip" href="#sec-sex-derechos">Derechos</a>
         <a class="mod-chip" href="#sec-sex-consultar">¿Cuándo consultar?</a>
         <a class="mod-chip" href="#sec-sex-donde">¿Dónde consultar?</a>
@@ -1314,7 +1328,7 @@
     <div class="mod-section" id="sec-sex-consejeria">
       <p class="mod-eyebrow">Para la práctica</p>
       <h3>¿Cómo acompañar una consulta o una inquietud?</h3>
-      <p class="body">Una promotora de salud no realiza diagnósticos, no indica tratamientos ni reemplaza la consulta con un equipo de salud. Su rol es otro, y es igual de valioso: escuchar, brindar información confiable, desmitificar, promover el cuidado y orientar hacia los servicios de salud cuando haga falta.</p>
+      <p class="body">Una promotora o un promotor de salud no realiza diagnósticos, no indica tratamientos ni reemplaza la consulta con un equipo de salud. Su rol es otro, y es igual de valioso: escuchar, brindar información confiable, desmitificar, promover el cuidado y orientar hacia los servicios de salud cuando haga falta.</p>
       <div class="reflect-box">
         <h4>Principios para la escucha</h4>
         <ul>
@@ -1331,7 +1345,7 @@
 
     <!-- MODO PROMOTORA -->
     <div class="mod-section" id="sec-sex-promotora">
-      <p class="mod-eyebrow">Modo promotora de salud</p>
+      <p class="mod-eyebrow">Modo promotoras y promotores de salud</p>
       <h3>¿Cómo podrías orientar en esta situación?</h3>
       <div id="promotoraSexSituaciones"></div>
     </div>
@@ -1441,10 +1455,10 @@
         <a class="mod-chip" href="#sec-hta-mayores">Personas mayores</a>
         <a class="mod-chip" href="#sec-hta-ninos">Niños y adolescentes</a>
         <a class="mod-chip" href="#sec-hta-comunitaria">Salud comunitaria</a>
-        <a class="mod-chip" href="#sec-hta-pensar-promotora">Pensar como promotora</a>
+        <a class="mod-chip" href="#sec-hta-pensar-promotora">Pensar como promotora o promotor</a>
         <a class="mod-chip" href="#sec-hta-mitos">¿Mito o realidad?</a>
         <a class="mod-chip" href="#sec-hta-lectura">Leé una medición</a>
-        <a class="mod-chip" href="#sec-hta-rol-promotora">Rol de la promotora</a>
+        <a class="mod-chip" href="#sec-hta-rol-promotora">Rol de la promotora y el promotor</a>
         <a class="mod-chip" href="#sec-hta-consultar">¿Cuándo consultar?</a>
         <a class="mod-chip" href="#sec-hta-jornada">Jornada de control</a>
         <a class="mod-chip" href="#sec-hta-fuentes">Fuentes</a>
@@ -1524,7 +1538,7 @@
         </div>
       </div>
       <div class="reflect-box" style="margin-top:18px;">
-        <p class="body" style="margin:0;">Tener uno o varios de estos factores no significa que alguien "se lo buscó": la alimentación disponible, el acceso a espacios para hacer actividad física, el estrés y las condiciones de vida también influyen. Por eso controlar la presión y acompañar sin culpabilizar es parte del rol de una promotora de salud.</p>
+        <p class="body" style="margin:0;">Tener uno o varios de estos factores no significa que alguien "se lo buscó": la alimentación disponible, el acceso a espacios para hacer actividad física, el estrés y las condiciones de vida también influyen. Por eso controlar la presión y acompañar sin culpabilizar es parte del rol de una promotora o un promotor de salud.</p>
       </div>
       <p class="section-source">Fuentes de esta información: <a href="hta-guia-practica-clinica-2026.pdf" target="_blank">Guía de Práctica Clínica Nacional de HTA, 2026 — Ministerio de Salud de la Nación ↗</a></p>
     </div>
@@ -1718,7 +1732,7 @@
       </div>
       <div class="pending-note" style="background:var(--primary-light); border-color:var(--line); color:var(--primary-dark);">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
-        <span>Estas decisiones las toma siempre el equipo de salud junto con la persona. El rol de una promotora es acompañar y favorecer el control, nunca ajustar tratamientos.</span>
+        <span>Estas decisiones las toma siempre el equipo de salud junto con la persona. El rol de una promotora o un promotor es acompañar y favorecer el control, nunca ajustar tratamientos.</span>
       </div>
       <p class="section-source">Fuentes de esta información: <a href="hta-guia-practica-clinica-2026.pdf" target="_blank">Guía de Práctica Clínica Nacional de HTA, 2026 — Ministerio de Salud de la Nación ↗</a></p>
     </div>
@@ -1729,7 +1743,7 @@
       <h3>¿Es igual en todas las edades?</h3>
       <p class="body">No. En niños, niñas y adolescentes, la presión arterial no se evalúa con los mismos valores fijos que en personas adultas. Se interpreta según tablas de referencia por edad, sexo y talla, elaboradas específicamente para esa población.</p>
       <div class="reflect-box">
-        <p class="body" style="margin:0;">El control de la presión arterial forma parte del control de salud habitual de niñas, niños y adolescentes, y debe hacerse con el mismo cuidado en la técnica: manguito del tamaño adecuado y condiciones correctas de la medición. La interpretación del resultado, en cambio, siempre requiere las tablas y criterios específicos para esa edad — algo que le corresponde evaluar al equipo de salud, no a la promotora.</p>
+        <p class="body" style="margin:0;">El control de la presión arterial forma parte del control de salud habitual de niñas, niños y adolescentes, y debe hacerse con el mismo cuidado en la técnica: manguito del tamaño adecuado y condiciones correctas de la medición. La interpretación del resultado, en cambio, siempre requiere las tablas y criterios específicos para esa edad — algo que le corresponde evaluar al equipo de salud, no a la promotora ni al promotor.</p>
       </div>
       <p class="section-source">Fuentes de esta información: <a href="https://www.argentina.gob.ar/sites/default/files/bancos/2021-04/interpretacion-uso-nuevas-tablas-referencia-de-presion-arterial-prosane-2020.pdf" target="_blank">Interpretación y uso de las nuevas tablas de referencia de presión arterial — PRONAP / Ministerio de Salud de la Nación ↗</a></p>
     </div>
@@ -1759,16 +1773,16 @@
     <!-- ACTIVIDAD: PENSAR COMO PROMOTORA -->
     <div class="mod-section" id="sec-hta-pensar-promotora">
       <p class="mod-eyebrow">Actividad</p>
-      <h3>Pensar como promotora</h3>
-      <p class="body">Una persona de tu comunidad tiene dificultades para controlar regularmente su presión arterial. Elegí qué barreras te parece que pueden estar en juego, y después pensá qué podrías hacer vos como promotora.</p>
+      <h3>Pensar como promotora o promotor</h3>
+      <p class="body">Una persona de tu comunidad tiene dificultades para controlar regularmente su presión arterial. Elegí qué barreras te parece que pueden estar en juego, y después pensá qué podrías hacer vos como promotora o promotor.</p>
       <div class="reflect-box">
         <h4>Posibles barreras</h4>
         <div class="mod-chips" id="barrerasHta"></div>
         <div class="promotora-feedback" id="barrerasFeedback" style="margin-top:14px;"></div>
       </div>
       <div class="reflect-box">
-        <h4>¿Qué podría hacer una promotora de salud?</h4>
-        <p class="body" style="margin:0;">Escuchar la situación sin juzgar, brindar información clara, ayudar a identificar recursos disponibles cerca (centros de salud, controles gratuitos), promover que sostenga los controles, y orientar hacia el equipo de salud cuando haga falta. Una promotora acompaña y facilita — no es responsable de resolver por sí sola todas las barreras que atraviesa una persona.</p>
+        <h4>¿Qué podría hacer una promotora o un promotor de salud?</h4>
+        <p class="body" style="margin:0;">Escuchar la situación sin juzgar, brindar información clara, ayudar a identificar recursos disponibles cerca (centros de salud, controles gratuitos), promover que sostenga los controles, y orientar hacia el equipo de salud cuando haga falta. Una promotora o un promotor acompaña y facilita — no es quien tiene que resolver en soledad todas las barreras que atraviesa una persona.</p>
       </div>
       <p class="section-source">Fuentes de esta información: <a href="hta-guia-practica-clinica-2026.pdf" target="_blank">Guía de Práctica Clínica Nacional de HTA, 2026 — Ministerio de Salud de la Nación ↗</a></p>
     </div>
@@ -1804,7 +1818,7 @@
     <!-- ROL DE LA PROMOTORA -->
     <div class="mod-section" id="sec-hta-rol-promotora">
       <p class="mod-eyebrow">Formación específica</p>
-      <h3>¿Cuál puede ser el rol de una promotora de salud?</h3>
+      <h3>¿Cuál puede ser el rol de una promotora o un promotor de salud?</h3>
       <div class="reflect-box">
         <h4>Sí puede</h4>
         <ul>
@@ -1910,7 +1924,7 @@
     <div class="material-card">
       <h3>Cuadernillo 1: Soberanía de los cuerpos. Derechos sexuales y (no) reproductivos</h3>
       <p class="meta">Ministerio de Salud y Ministerio de Mujeres y Diversidad de la Provincia de Buenos Aires · 2024 · Caja de herramientas para la promoción de los derechos sexuales y (no) reproductivos</p>
-      <p class="desc">Material de formación para equipos de salud y promotoras/es comunitarios. Desarrolla educación sexual integral, métodos anticonceptivos, infecciones de transmisión sexual, interrupción del embarazo, y parto respetado y lactancia. Es la fuente principal del módulo Sexualidad e ITS.</p>
+      <p class="desc">Material de formación para equipos de salud y promotoras y promotores comunitarios. Desarrolla educación sexual integral, métodos anticonceptivos, infecciones de transmisión sexual, interrupción del embarazo, y parto respetado y lactancia. Es la fuente principal del módulo Sexualidad e ITS.</p>
       <div class="material-actions">
         <button class="btn-soft" data-nav="sexualidad">Leer en la biblioteca</button>
         <a class="btn-ghost" href="its-cuadernillo-1-soberania-cuerpos.pdf" target="_blank" style="text-decoration:none; display:inline-block;">Ver PDF original</a>
@@ -2016,6 +2030,7 @@
   <div class="container">
     <span>Diplomatura en Promoción y Gestión de la Salud Comunitaria</span>
     <span>Biblioteca en construcción — se actualiza después de cada taller</span>
+    <button class="footer-aviso-link" data-nav="inicio" data-anchor="aviso-importante">Aviso importante</button>
   </div>
 </footer>
 
@@ -2050,7 +2065,7 @@ const talleres = [
       { titulo: 'Inseguridad alimentaria', keywords: ['inseguridad alimentaria'], anchor: 'sec-inseguridad' },
       { titulo: 'Soberanía alimentaria', keywords: ['soberania alimentaria','agricultura familiar'], anchor: 'sec-soberania' },
       { titulo: 'Políticas públicas de alimentación', keywords: ['prestacion alimentar','tarjeta alimentar','alimentar comunidad','politicas'], anchor: 'sec-politicas' },
-      { titulo: 'Rol de la promotora de salud', keywords: ['promotora','rol'], anchor: 'sec-rol-promotora' },
+      { titulo: 'Rol de la promotora y el promotor de salud', keywords: ['promotora','rol'], anchor: 'sec-rol-promotora' },
       { titulo: 'Armá tu plato', keywords: ['juego','plato','actividad'], anchor: 'sec-plato' },
       { titulo: 'Consejos para la comunidad', keywords: ['consejos','recomendaciones','promotora'], anchor: 'sec-promotora' },
       { titulo: 'Miremos la situación completa', keywords: ['actividad','bolson','situacion completa'], anchor: 'sec-situacion-completa' },
@@ -2098,8 +2113,8 @@ const talleres = [
       { titulo: 'Presión arterial y personas mayores', keywords: ['personas mayores','adultos mayores'], anchor: 'sec-hta-mayores' },
       { titulo: '¿Es igual en todas las edades?', keywords: ['ninos','adolescentes','percentilos'], anchor: 'sec-hta-ninos' },
       { titulo: 'Hipertensión y salud comunitaria', keywords: ['salud comunitaria','determinantes sociales'], anchor: 'sec-hta-comunitaria' },
-      { titulo: 'Pensar como promotora', keywords: ['barreras','pensar como promotora'], anchor: 'sec-hta-pensar-promotora' },
-      { titulo: 'Rol de la promotora en hipertensión', keywords: ['rol de la promotora'], anchor: 'sec-hta-rol-promotora' },
+      { titulo: 'Pensar como promotora o promotor', keywords: ['barreras','pensar como promotora'], anchor: 'sec-hta-pensar-promotora' },
+      { titulo: 'Rol de la promotora y el promotor en hipertensión', keywords: ['rol de la promotora'], anchor: 'sec-hta-rol-promotora' },
       { titulo: '¿Cuándo consultar por la presión?', keywords: ['cuando consultar','urgencia hipertensiva'], anchor: 'sec-hta-consultar' },
       { titulo: 'Leé una medición', keywords: ['leer una medicion','sistolica diastolica'], anchor: 'sec-hta-lectura' },
       { titulo: 'Una jornada de control', keywords: ['jornada de control','actividad integradora'], anchor: 'sec-hta-jornada' },
@@ -2378,8 +2393,8 @@ function pintarSituacion(){
 /* Modo promotora */
 const promotoraRespuestas = {
   '1': 'Esta opción parte de repetir la recomendación sin tener en cuenta la barrera de acceso que la familia ya nombró. Puede sentirse como una crítica más que como un acompañamiento.',
-  '2': 'Esta opción escucha primero la situación concreta y busca, junto a la familia, alternativas reales en el territorio. Se acerca a una mirada desde el derecho a la alimentación, la seguridad alimentaria y el rol comunitario de la promotora.',
-  '3': 'Evitar el tema no ayuda a la familia a encontrar alternativas ni fortalece el vínculo de confianza con la promotora.',
+  '2': 'Esta opción escucha primero la situación concreta y busca, junto a la familia, alternativas reales en el territorio. Se acerca a una mirada desde el derecho a la alimentación, la seguridad alimentaria y el rol comunitario de la promotora o el promotor.',
+  '3': 'Evitar el tema no ayuda a la familia a encontrar alternativas ni fortalece el vínculo de confianza con la promotora ni con el promotor.',
 };
 document.querySelectorAll('.promotora-opt').forEach(btn=>{
   btn.addEventListener('click', ()=>{
@@ -2818,7 +2833,7 @@ const jornadaPasos = [
   { paso:'3. Elegir la posición', opciones:['Sentada, espalda apoyada, pies en el piso, brazo desnudo a la altura del corazón.', 'De pie, con el brazo estirado hacia arriba.'], correcta:0, exp:'Esta es la posición recomendada oficialmente para la toma de presión.' },
   { paso:'4. Durante la medición', opciones:['Conversar para que la persona esté cómoda.', 'Pedir silencio hasta terminar la medición.'], correcta:1, exp:'Hablar durante la medición puede alterar el valor obtenido.' },
   { paso:'5. Registrar el valor', opciones:['Anotar el valor tal cual se obtuvo, sin redondear, indicando el brazo utilizado.', 'Redondear el valor para que sea más fácil de recordar.'], correcta:0, exp:'Registrar sin redondear es parte de la técnica correcta.' },
-  { paso:'6. ¿Cuál es tu rol como promotora?', opciones:['Informar el valor, promover el control y orientar hacia la consulta si corresponde.', 'Decirle a la persona qué medicación tomar.'], correcta:0, exp:'Una promotora informa, acompaña y orienta — nunca indica ni modifica tratamientos.' },
+  { paso:'6. ¿Cuál es tu rol como promotora o promotor?', opciones:['Informar el valor, promover el control y orientar hacia la consulta si corresponde.', 'Decirle a la persona qué medicación tomar.'], correcta:0, exp:'Una promotora o un promotor informa, acompaña y orienta — nunca indica ni modifica tratamientos.' },
 ];
 function pintarJornada(){
   const cont = document.getElementById('jornadaPasos');
