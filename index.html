@@ -274,8 +274,26 @@
   .compare-card{ border-radius:14px; padding:20px; }
   .compare-card.seg{ background: var(--primary-light); }
   .compare-card.sob{ background: var(--accent-light); }
+  .compare-card.trad{ background: var(--bg-alt); }
+  .compare-card.nueva{ background: var(--primary-light); }
   .compare-card h4{ font-family:'Fraunces',serif; font-weight:600; margin:0 0 8px; color: var(--primary-dark); }
   .compare-card p{ font-size:13.5px; color: var(--ink-soft); margin:0; }
+
+  /* Flujo estigma */
+  .estigma-flow{ display:flex; flex-wrap:wrap; gap:8px; align-items:stretch; margin-top:20px; }
+  .estigma-card{
+    flex:1; min-width:170px; background: var(--card); border:1px solid var(--line); border-radius:14px;
+    padding:18px 16px; display:flex; flex-direction:column; gap:8px;
+  }
+  .estigma-card .num{
+    width:26px; height:26px; border-radius:50%; background: var(--primary); color:#fff;
+    display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0;
+  }
+  .estigma-card h4{ font-family:'Fraunces',serif; font-weight:600; font-size:14.5px; color: var(--primary-dark); margin:0; }
+  .estigma-card p{ font-size:12.5px; color: var(--ink-soft); margin:0; }
+  .estigma-card .ejemplo{ font-size:11.5px; color: var(--clay); font-style:italic; margin-top:auto; }
+  .estigma-arrow{ display:flex; align-items:center; justify-content:center; color: var(--clay); font-size:20px; flex:0 0 auto; }
+  @media (max-width:700px){ .estigma-arrow{ transform: rotate(90deg); } }
 
   /* Armá tu plato */
   .plato-wrap{ display:grid; grid-template-columns: 1fr 1.15fr; gap:28px; margin-top: 20px; align-items:start; }
@@ -447,7 +465,9 @@
 
   @media (max-width:600px){
     .hero{ padding: 44px 0 30px; }
-    .searchbox{ padding-left:14px; }
+    .searchbox{ padding-left:14px; flex-wrap:wrap; }
+    .searchbox input{ min-width:0; }
+    .searchbox button{ flex-shrink:0; }
     .garden-path{ display:none; }
   }
 </style>
@@ -517,6 +537,31 @@
       </div>
     </div>
     <div id="tallerGridInicio"></div>
+
+    <!-- ¿NECESITÁS AYUDA? -->
+    <div class="section-head" id="necesitas-ayuda" style="padding-top:44px; scroll-margin-top:90px;">
+      <div>
+        <h2>¿Necesitás ayuda?</h2>
+        <p>Recursos oficiales de orientación en salud mental para vos o para alguien cercano.</p>
+      </div>
+    </div>
+
+    <div class="aviso-importante" style="max-width:820px;">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+      <div>
+        <h3>Antes de ver los recursos</h3>
+        <p>Esta sección brinda información de orientación y contacto. No reemplaza la evaluación ni la atención de los equipos de salud. Ante una urgencia, acudí al servicio de emergencias o establecimiento de salud correspondiente.</p>
+      </div>
+    </div>
+
+    <div style="max-width:820px; margin-top:30px;">
+      <h4 style="font-family:'Fraunces',serif; font-weight:600; font-size:17px; color:var(--primary-dark); margin:0 0 4px;">Contactos de emergencia, asistencia y salud mental</h4>
+      <p class="body" style="margin:0 0 14px; font-size:13.5px;">Organizados según para qué sirve cada línea. Tocá el botón de cada tarjeta para llamar desde tu celular.</p>
+    </div>
+
+    <div id="ayudaDetalle" style="max-width:820px; display:flex; flex-direction:column; gap:22px;"></div>
+
+    <p class="body" style="max-width:820px; font-size:12.5px; color:var(--ink-soft); margin-top:22px;">Fuentes oficiales: Ministerio de Salud de la Nación / Gobierno de la Provincia de Buenos Aires. Los horarios y servicios pueden actualizarse; se recomienda verificar la información en los sitios oficiales.</p>
   </section>
 
   <!-- BIBLIOTECA -->
@@ -544,28 +589,56 @@
       <p class="lead" style="font-size:16px; max-width:660px;">Alimentación, derechos y comunidad</p>
       <p class="body" style="max-width:660px; margin-top:14px;">Pensar la alimentación no es solo pensar qué comemos. También es pensar quién puede acceder a los alimentos, en qué condiciones vive, qué costumbres tiene su comunidad y qué territorio habita. En este taller vamos a mirar la alimentación desde varios lugares a la vez: como una necesidad, como un derecho y como una construcción colectiva.</p>
 
-      <div class="mod-chips">
-        <a class="mod-chip" href="#sec-gapa">GAPA</a>
-        <a class="mod-chip" href="#sec-usar-gapa">Cómo usamos las GAPA</a>
-        <a class="mod-chip" href="#sec-procesamiento">Grados de procesamiento</a>
-        <a class="mod-chip" href="#sec-rotulado">Rotulado de alimentos</a>
-        <a class="mod-chip" href="#sec-octogonos">Octógonos negros</a>
-        <a class="mod-chip" href="#sec-huerta">Huertas comunitarias</a>
-        <a class="mod-chip" href="#sec-derecho">Derecho a la alimentación</a>
-        <a class="mod-chip" href="#sec-seguridad">Seguridad alimentaria</a>
-        <a class="mod-chip" href="#sec-inseguridad">Inseguridad alimentaria</a>
-        <a class="mod-chip" href="#sec-soberania">Soberanía alimentaria</a>
-        <a class="mod-chip" href="#sec-politicas">Políticas públicas</a>
-        <a class="mod-chip" href="#sec-rol-promotora">Rol de la promotora y el promotor</a>
-        <a class="mod-chip" href="#sec-plato">Armá tu plato</a>
-        <a class="mod-chip" href="#sec-promotora">Pensalo como promotora o promotor</a>
-        <a class="mod-chip" href="#sec-glosario">Glosario</a>
-        <a class="mod-chip" href="#sec-fuentes-mod">Fuentes</a>
+      <div class="mod-index">
+        <p class="mod-eyebrow" style="margin:22px 0 0;"><a href="#tema-guias" style="color:inherit; text-decoration:none;">Tema 1 · Guías alimentarias, grupos de alimentos y porciones</a></p>
+        <div class="mod-chips" style="margin:8px 0 0;">
+          <a class="mod-chip" href="#sec-gapa">GAPA: grupos, nutrientes, porciones y agua</a>
+          <a class="mod-chip" href="#sec-usar-gapa">Cómo usamos las GAPA</a>
+        </div>
+        <p class="mod-eyebrow" style="margin:22px 0 0;"><a href="#tema-etiquetas" style="color:inherit; text-decoration:none;">Tema 2 · Lectura de etiquetas y grados de procesamiento</a></p>
+        <div class="mod-chips" style="margin:8px 0 0;">
+          <a class="mod-chip" href="#sec-procesamiento">Grados de procesamiento</a>
+          <a class="mod-chip" href="#sec-rotulado">Rotulado de alimentos</a>
+          <a class="mod-chip" href="#sec-octogonos">Octógonos negros</a>
+        </div>
+        <p class="mod-eyebrow" style="margin:22px 0 0;"><a href="#tema-huertas" style="color:inherit; text-decoration:none;">Tema 3 · Huertas y alimentación de estación</a></p>
+        <div class="mod-chips" style="margin:8px 0 0;">
+          <a class="mod-chip" href="#sec-huerta">Huertas comunitarias</a>
+        </div>
+        <p class="mod-eyebrow" style="margin:22px 0 0;"><a href="#tema-derechos" style="color:inherit; text-decoration:none;">Tema 4 · Derecho, seguridad y soberanía alimentaria</a></p>
+        <div class="mod-chips" style="margin:8px 0 0;">
+          <a class="mod-chip" href="#sec-derecho">Derecho a la alimentación</a>
+          <a class="mod-chip" href="#sec-seguridad">Seguridad alimentaria</a>
+          <a class="mod-chip" href="#sec-inseguridad">Inseguridad alimentaria</a>
+          <a class="mod-chip" href="#sec-soberania">Soberanía alimentaria</a>
+          <a class="mod-chip" href="#sec-politicas">Políticas públicas</a>
+        </div>
+        <p class="mod-eyebrow" style="margin:22px 0 0;"><a href="#tema-rol" style="color:inherit; text-decoration:none;">Tema 5 · Rol y actividades de promotoras y promotores</a></p>
+        <div class="mod-chips" style="margin:8px 0 0;">
+          <a class="mod-chip" href="#sec-rol-promotora">Rol de la promotora y el promotor</a>
+          <a class="mod-chip" href="#sec-situacion-completa">Miremos la situación completa</a>
+          <a class="mod-chip" href="#sec-plato">Armá tu plato</a>
+          <a class="mod-chip" href="#sec-promotora">Pensalo como promotora o promotor</a>
+        </div>
+        <p class="mod-eyebrow" style="margin:22px 0 0;"><a href="#tema-consulta" style="color:inherit; text-decoration:none;">Tema 6 · Para consultar</a></p>
+        <div class="mod-chips" style="margin:8px 0 0;">
+          <a class="mod-chip" href="#sec-glosario">Glosario</a>
+          <a class="mod-chip" href="#sec-fuentes-mod">Fuentes</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="mod-section" id="tema-guias" style="border-top:none; padding-bottom:0;">
+      <div style="background:var(--primary-light); border-radius:var(--radius); padding:20px 24px;">
+        <p class="mod-eyebrow" style="margin-bottom:6px;">Tema 1</p>
+        <h3 style="margin-bottom:6px;">Guías alimentarias, grupos de alimentos y porciones</h3>
+        <p class="body" style="margin:0; font-size:14px;">Cada grupo de las GAPA muestra sus nutrientes principales y la cantidad recomendada por día, junto con el agua.</p>
+        <p class="body" style="margin:8px 0 0; font-size:13px;">En este tema: GAPA · ¿Cómo usamos las GAPA?</p>
       </div>
     </div>
 
     <!-- GAPA -->
-    <div class="mod-section" id="sec-gapa">
+    <div class="mod-section" id="sec-gapa" style="border-top:none; padding-top:28px;">
       <p class="mod-eyebrow">Guías alimentarias</p>
       <h3>GAPA: Guías Alimentarias para la Población Argentina</h3>
       <p class="body">Las GAPA son la guía oficial de alimentación de Argentina, publicada por el Ministerio de Salud de la Nación. Es una guía para comer de forma variada, moderada y armónica, pensada para toda la población. Incluye a todos los alimentos que deberían aparecer a lo largo de las cuatro comidas del día: desayuno, almuerzo, merienda y cena.</p>
@@ -607,8 +680,17 @@
       <p class="section-source">Fuentes de esta información: <a href="guia-gapa-manual-aplicacion.pdf" target="_blank">Manual de aplicación GAPA — Ministerio de Salud de la Nación ↗</a></p>
     </div>
 
+    <div class="mod-section" id="tema-etiquetas" style="padding-bottom:0;">
+      <div style="background:var(--primary-light); border-radius:var(--radius); padding:20px 24px;">
+        <p class="mod-eyebrow" style="margin-bottom:6px;">Tema 2</p>
+        <h3 style="margin-bottom:6px;">Lectura de etiquetas y grados de procesamiento</h3>
+        <p class="body" style="margin:0; font-size:14px;">Para reconocer los alimentos según cuánto se modificaron y para leer la información de los envases.</p>
+        <p class="body" style="margin:8px 0 0; font-size:13px;">En este tema: Grados de procesamiento · Rotulado de alimentos envasados · Octógonos negros</p>
+      </div>
+    </div>
+
     <!-- ALIMENTOS SEGÚN GRADO DE PROCESAMIENTO -->
-    <div class="mod-section" id="sec-procesamiento">
+    <div class="mod-section" id="sec-procesamiento" style="border-top:none; padding-top:28px;">
       <p class="mod-eyebrow">Para reconocerlos</p>
       <h3>Alimentos según su grado de procesamiento</h3>
       <p class="body">El manual de aplicación de las GAPA agrupa a los alimentos en tres categorías según cuánto se modificaron desde su forma original. Conocer esta clasificación ayuda a mirar con otros ojos lo que hay en la alacena.</p>
@@ -769,8 +851,17 @@
       <p class="section-source">Fuentes de esta información: <a href="https://www.argentina.gob.ar/justicia/derechofacil/leysimple/salud/ley-de-etiquetado-frontal" target="_blank">Ley de etiquetado frontal — Ley 27.642, Ministerio de Justicia ↗</a> · <a href="https://www.argentina.gob.ar/salud/ley-de-promocion-de-la-alimentacion-saludable/sellos-de-advertencia-y-sistema-de-perfil-de" target="_blank">Sellos de advertencia y SPN — Ministerio de Salud ↗</a> · <a href="https://www.argentina.gob.ar/salud/ley-de-promocion-de-la-alimentacion-saludable/preguntas-frecuentes-sobre-la-ley-de-promocion" target="_blank">Preguntas frecuentes — Ministerio de Salud ↗</a></p>
     </div>
 
+    <div class="mod-section" id="tema-huertas" style="padding-bottom:0;">
+      <div style="background:var(--primary-light); border-radius:var(--radius); padding:20px 24px;">
+        <p class="mod-eyebrow" style="margin-bottom:6px;">Tema 3</p>
+        <h3 style="margin-bottom:6px;">Huertas y alimentación de estación</h3>
+        <p class="body" style="margin:0; font-size:14px;">Producción, comunidad y alimentación sostenible.</p>
+        <p class="body" style="margin:8px 0 0; font-size:13px;">En este tema: Huertas comunitarias</p>
+      </div>
+    </div>
+
     <!-- HUERTA -->
-    <div class="mod-section" id="sec-huerta">
+    <div class="mod-section" id="sec-huerta" style="border-top:none; padding-top:28px;">
       <p class="mod-eyebrow">Producción y comunidad</p>
       <h3>Huertas comunitarias y alimentación sostenible</h3>
       <p class="body">Las huertas domésticas, escolares y comunitarias promueven el consumo de frutas y verduras de estación. Comer de estación tiene varios beneficios: los alimentos completan su ciclo natural, conservan mejor su sabor y sus propiedades, se reduce el impacto ambiental, se apoya a la economía local y suele ser más económico, porque hay mayor oferta.</p>
@@ -779,8 +870,17 @@
     </div>
 
 
+    <div class="mod-section" id="tema-derechos" style="padding-bottom:0;">
+      <div style="background:var(--primary-light); border-radius:var(--radius); padding:20px 24px;">
+        <p class="mod-eyebrow" style="margin-bottom:6px;">Tema 4</p>
+        <h3 style="margin-bottom:6px;">Derecho, seguridad y soberanía alimentaria</h3>
+        <p class="body" style="margin:0; font-size:14px;">Los conceptos clave y las acciones de las políticas públicas.</p>
+        <p class="body" style="margin:8px 0 0; font-size:13px;">En este tema: La alimentación como derecho · Seguridad alimentaria · Inseguridad alimentaria · Soberanía alimentaria · Políticas públicas</p>
+      </div>
+    </div>
+
     <!-- DERECHO A LA ALIMENTACIÓN -->
-    <div class="mod-section" id="sec-derecho">
+    <div class="mod-section" id="sec-derecho" style="border-top:none; padding-top:28px;">
       <p class="mod-eyebrow">Marco de derechos</p>
       <h3>La alimentación como derecho</h3>
       <p class="body">Hablar de <strong>derecho a la alimentación</strong> significa tener acceso, sin interrupciones, a alimentos en cantidad suficiente, de calidad adecuada y de acuerdo a la cultura y las tradiciones de cada población. No es un beneficio que el Estado da como favor: es una obligación del Estado garantizar su ejercicio, con la participación de la comunidad.</p>
@@ -895,8 +995,17 @@
       <p class="section-source">Fuentes de esta información: <a href="https://www.argentina.gob.ar/capital-humano/prestacion-alimentar" target="_blank">Prestación Alimentar ↗</a> · <a href="https://www.argentina.gob.ar/capital-humano/familia/seguridad-y-soberania-alimentaria/alimentar-comunidad" target="_blank">Alimentar Comunidad ↗</a></p>
     </div>
 
+    <div class="mod-section" id="tema-rol" style="padding-bottom:0;">
+      <div style="background:var(--primary-light); border-radius:var(--radius); padding:20px 24px;">
+        <p class="mod-eyebrow" style="margin-bottom:6px;">Tema 5</p>
+        <h3 style="margin-bottom:6px;">Rol y actividades de promotoras y promotores</h3>
+        <p class="body" style="margin:0; font-size:14px;">Qué puede hacer una promotora o un promotor, y actividades para practicar.</p>
+        <p class="body" style="margin:8px 0 0; font-size:13px;">En este tema: Rol de la promotora y el promotor · Miremos la situación completa · Armá tu plato · Pensalo como promotora o promotor</p>
+      </div>
+    </div>
+
     <!-- ROL DE LA PROMOTORA -->
-    <div class="mod-section" id="sec-rol-promotora">
+    <div class="mod-section" id="sec-rol-promotora" style="border-top:none; padding-top:28px;">
       <p class="mod-eyebrow">Formación específica</p>
       <h3>¿Qué puede hacer una promotora o un promotor de salud?</h3>
       <p class="body">El Estado nacional cuenta con un programa de formación específico para promotoras y promotores de una alimentación sana, segura y soberana. Según ese material, el rol no consiste solamente en transmitir indicaciones sobre qué comer, sino en:</p>
@@ -993,8 +1102,17 @@
       </div>
     </div>
 
+    <div class="mod-section" id="tema-consulta" style="padding-bottom:0;">
+      <div style="background:var(--primary-light); border-radius:var(--radius); padding:20px 24px;">
+        <p class="mod-eyebrow" style="margin-bottom:6px;">Tema 6</p>
+        <h3 style="margin-bottom:6px;">Para consultar</h3>
+        <p class="body" style="margin:0; font-size:14px;">Glosario y biblioteca de fuentes del módulo.</p>
+        <p class="body" style="margin:8px 0 0; font-size:13px;">En este tema: Glosario · Biblioteca de fuentes y materiales</p>
+      </div>
+    </div>
+
     <!-- GLOSARIO -->
-    <div class="mod-section" id="sec-glosario">
+    <div class="mod-section" id="sec-glosario" style="border-top:none; padding-top:28px;">
       <p class="mod-eyebrow">Para consultar</p>
       <h3>Glosario</h3>
       <p class="body">Tocá una palabra para ver su explicación breve. Este glosario se va a ampliar con cada nuevo taller.</p>
@@ -1888,6 +2006,890 @@
     </div>
   </section>
 
+  <!-- SALUD MENTAL -->
+  <section class="page" id="page-salud-mental">
+    <div class="module-intro">
+      <div class="breadcrumb"><button data-nav="biblioteca">Biblioteca</button> / Taller 4</div>
+      <p class="hero-eyebrow">Taller 4</p>
+      <h2 style="font-size:clamp(26px,3.4vw,36px);">Salud Mental</h2>
+      <p class="lead" style="font-size:16px; max-width:660px;">Una mirada integral y comunitaria para pensar la salud mental, con perspectiva de derechos.</p>
+      <p class="body" style="max-width:660px; margin-top:14px;">Este taller propone correrse de la idea de que la salud mental es solamente un asunto individual o biológico, para pensarla junto a las comunidades, los vínculos y los derechos de las personas.</p>
+
+      <div class="mod-chips">
+        <a class="mod-chip" href="#sec-sm-salud">¿Qué entendemos por salud?</a>
+        <a class="mod-chip" href="#sec-sm-salud-mental">¿Qué entendemos por salud mental?</a>
+        <a class="mod-chip" href="#sec-sm-campo-complejo">La salud mental como campo complejo</a>
+        <a class="mod-chip" href="#sec-sm-mirada-comunitaria">De la enfermedad a la perspectiva comunitaria</a>
+        <a class="mod-chip" href="#sec-sm-que-es-comunitaria">¿Qué es la salud mental comunitaria?</a>
+        <a class="mod-chip" href="#sec-sm-redes-vinculos">Redes, vínculos y participación</a>
+        <a class="mod-chip" href="#sec-sm-promocion-prevencion">Promoción y prevención en salud mental</a>
+        <a class="mod-chip" href="#sec-sm-estigma-inclusion">Estigma e inclusión</a>
+        <a class="mod-chip" href="#sec-sm-derechos-murua">Salud mental y derechos</a>
+        <a class="mod-chip" href="#sec-sm-trabajo-comunitario">El trabajo comunitario en salud mental</a>
+        <a class="mod-chip" href="#sec-sm-crisis">Salud mental y crisis</a>
+        <a class="mod-chip" href="#sec-sm-antes-acompanar">Antes de acompañar</a>
+        <a class="mod-chip" href="#sec-sm-formas-sufrimiento">Formas de sufrimiento psicológico</a>
+        <a class="mod-chip" href="#sec-sm-comunicacion">La importancia de la comunicación</a>
+        <a class="mod-chip" href="#sec-sm-recursos">Recursos para acompañar</a>
+        <a class="mod-chip" href="#sec-sm-farmacos-guia">Fármacos y salud mental</a>
+        <a class="mod-chip" href="#sec-sm-ayuda-profesional-guia">La ayuda profesional</a>
+        <a class="mod-chip" href="#sec-sm-acompanar-cierre">Acompañar sin estar sola/o</a>
+        <a class="mod-chip" href="#sec-sm-historia">¿Cómo se pensó históricamente?</a>
+        <a class="mod-chip" href="#sec-sm-derechos">Sujetos de derechos</a>
+        <a class="mod-chip" href="#sec-sm-ley">Ley 26.657</a>
+        <a class="mod-chip" href="#sec-sm-estigma">Estereotipos y estigma</a>
+        <a class="mod-chip" href="#sec-sm-abordaje">¿Cómo se aborda?</a>
+        <a class="mod-chip" href="#sec-sm-dispositivos">Dispositivos de abordaje</a>
+        <a class="mod-chip" href="#sec-sm-consentimiento">Consentimiento informado</a>
+        <a class="mod-chip" href="#sec-sm-medicacion">Medicación y tratamientos</a>
+        <a class="mod-chip" href="#sec-sm-adicciones">Adicciones y salud mental</a>
+        <a class="mod-chip" href="#sec-sm-pautas-alarma">¿Cuándo consultar?</a>
+        <a class="mod-chip" href="#sec-sm-rol-promotora">Rol de promotoras y promotores</a>
+        <a class="mod-chip" href="#sec-sm-mitos">¿Mito o realidad?</a>
+        <a class="mod-chip" href="#sec-sm-actividad-final">Pensemos la salud mental desde la comunidad</a>
+        <a class="mod-chip" href="#sec-sm-cierre">Cierre</a>
+        <a class="mod-chip" href="#sec-sm-fuentes">Fuentes</a>
+      </div>
+    </div>
+
+    <!-- QUÉ ENTENDEMOS POR SALUD -->
+    <div class="mod-section" id="sec-sm-salud">
+      <p class="mod-eyebrow">Para empezar</p>
+      <h3>¿Qué entendemos por salud?</h3>
+      <p class="body">Generalmente, cuando le preguntamos a otra persona sobre su salud, las respuestas se orientan a cuestiones vinculadas con la salud-enfermedad en un sentido físico o biológico: tener gripe, fiebre, diabetes, atravesar un accidente, someterse a una intervención quirúrgica.</p>
+      <p class="body">La Diplomatura en Promoción y Gestión de la Salud Comunitaria propone problematizar esa concepción, incorporando una mirada integral y comunitaria que recupere otras dimensiones presentes en el proceso salud-enfermedad: no pensar solamente en el individuo, sino también en las comunidades.</p>
+      <div class="reflect-box">
+        <h4>Una mirada integral también incluye</h4>
+        <ul>
+          <li>El lugar en el que vivimos.</li>
+          <li>La forma en que trabajamos.</li>
+          <li>El acceso a servicios básicos.</li>
+          <li>La posibilidad de tener una alimentación variada.</li>
+          <li>La importancia de la salud pública.</li>
+          <li>La realización de acciones de promoción y cuidado.</li>
+        </ul>
+      </div>
+      <p class="body" style="font-size:13.5px;">La salud no es solamente una cuestión individual: también está atravesada por las condiciones históricas, sociales y económicas en las que viven las personas y las comunidades.</p>
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- QUÉ ENTENDEMOS POR SALUD MENTAL -->
+    <div class="mod-section" id="sec-sm-salud-mental">
+      <p class="mod-eyebrow">Ampliando la mirada</p>
+      <h3>¿Qué entendemos por salud mental?</h3>
+      <p class="body">Ahora bien, ¿qué sucede cuando pensamos en la salud mental? ¿Es posible incorporar una perspectiva comunitaria de los padecimientos mentales? ¿Qué representaciones o sentidos suelen estar asociadas a las personas que experimentan este tipo de situaciones?</p>
+      <p class="body">El material propone pensar a la salud mental como un "campo": una situación o problemática social en la que intervienen diversos grupos, que poseen distintas miradas y posicionamientos respecto a una misma temática.</p>
+      <div class="reflect-box">
+        <p class="body" style="margin:0;">Antes de definir la salud mental en positivo, vale la pena preguntarse: ¿qué representaciones circulan en nuestra comunidad sobre las personas que atraviesan una situación de salud mental? Esas representaciones también forman parte del campo, y van a ir apareciendo a lo largo de este taller.</p>
+      </div>
+      <p class="body" style="font-size:13.5px;">Esta pregunta abre el resto del taller: para pensar la salud mental hace falta mirar tanto a las personas como al contexto histórico, social y comunitario en el que viven.</p>
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- LA SALUD MENTAL COMO CAMPO COMPLEJO -->
+    <div class="mod-section" id="sec-sm-campo-complejo">
+      <p class="mod-eyebrow">Un poco más de contexto</p>
+      <h3>¿Qué entendemos por salud mental?</h3>
+      <p class="body">La salud mental forma parte del campo general de la salud, no es un área aparte. Durante muchos años, en nuestro país y en el mundo, no se hablaba de "salud mental" sino de psiquiatría: una sola disciplina, ejercida por un solo tipo de profesional, que se ocupaba del padecimiento o malestar de las personas. Esa mirada estuvo históricamente ligada a los espacios de encierro llamados manicomios.</p>
+      <p class="body">Pero, ¿puede un único saber dar respuesta a algo tan complejo como la salud mental, y al sufrimiento de una persona? Desde hace ya varios años, empezamos a hablar de salud mental como un campo que involucra más de un saber y varias disciplinas a la vez.</p>
+
+      <div class="reflect-box">
+        <h4>Un campo complejo y diverso</h4>
+        <ul>
+          <li>No puede abordarse desde una única disciplina: se necesitan varios saberes trabajando juntos.</li>
+          <li>Involucra a distintas disciplinas y técnicas, a los equipos de salud, a la comunidad, y a las personas que atraviesan una situación de sufrimiento.</li>
+          <li>No se reduce a la enfermedad, al diagnóstico o a la atención psiquiátrica: es un campo mucho más amplio que eso.</li>
+          <li>Incluye también dimensiones sociales, históricas, culturales y comunitarias, no solo individuales o biológicas.</li>
+        </ul>
+      </div>
+
+      <p class="body">Este cambio de mirada corre del centro a la figura del psiquiatra, y ubica ahí a la comunidad, al equipo de salud con su multiplicidad de saberes, y a la persona que atraviesa la situación. Es un movimiento tan grande que abre más preguntas de las que cierra: ¿cuál es la especificidad de este campo? ¿qué profesionales pueden trabajar en él? ¿dónde están sus límites? Preguntas que, según el material, no tienen una única respuesta fija.</p>
+
+      <div class="pending-note" style="background:var(--primary-light); border-color:var(--line); color:var(--primary-dark);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>En 2010, la Ley Nacional de Salud Mental y Adicciones marcó un avance importante en esta dirección: promovió el cierre de los manicomios, otorgó derechos a las personas con un padecimiento de salud mental, y ubicó esta tarea dentro de la Atención Primaria de la Salud.</span>
+      </div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-comunitaria-murua.pdf" target="_blank">Salud mental comunitaria — Sebastián Murua, Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- DE UNA MIRADA CENTRADA EN LA ENFERMEDAD A UNA PERSPECTIVA COMUNITARIA -->
+    <div class="mod-section" id="sec-sm-mirada-comunitaria">
+      <p class="mod-eyebrow">Un campo que se fue ampliando</p>
+      <h3>De una mirada centrada en la enfermedad a una perspectiva comunitaria</h3>
+      <p class="body">El material que venimos trabajando propone pensar este recorrido no como un antes malo y un después bueno, sino como un campo que fue ampliándose con el tiempo, sumando miradas y actoras que antes no estaban tan presentes.</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li>Durante mucho tiempo, los problemas de salud mental estuvieron fuertemente ligados a la psiquiatría y a instituciones específicas, como los espacios de encierro llamados manicomios.</li>
+          <li>Con el desarrollo de una perspectiva de salud mental, ese campo de intervención se amplía: deja de pensarse desde un único lugar.</li>
+          <li>Empiezan a incorporarse distintos saberes y disciplinas, además del saber psiquiátrico.</li>
+          <li>La comunidad pasa a tener un papel importante, y no queda por fuera del proceso.</li>
+          <li>Las personas que atraviesan una situación de sufrimiento dejan de pensarse únicamente como quienes reciben una atención: la ley les reconoce derechos, y la perspectiva comunitaria las incluye como parte activa.</li>
+          <li>El abordaje empieza a incorporar la promoción, la prevención, la inclusión, la participación y los derechos, ampliando el eje de intervención desde la enfermedad hacia la salud.</li>
+          <li>El equipo de salud —con su multiplicidad de saberes— y la comunidad pasan a formar parte del abordaje, junto a la persona que atraviesa la situación.</li>
+        </ul>
+      </div>
+
+      <p class="body" style="font-size:13.5px;">Este movimiento es tan amplio que abre más preguntas de las que cierra: ¿hasta dónde llega este campo? ¿qué profesionales pueden trabajar en él? Preguntas que, según el material, siguen abiertas y forman parte de pensar la salud mental desde una perspectiva comunitaria.</p>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-comunitaria-murua.pdf" target="_blank">Salud mental comunitaria — Sebastián Murua, Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- ¿QUÉ ES LA SALUD MENTAL COMUNITARIA? -->
+    <div class="mod-section" id="sec-sm-que-es-comunitaria">
+      <p class="mod-eyebrow">Pensar la salud desde lo colectivo</p>
+      <h3>¿Qué es la salud mental comunitaria?</h3>
+      <p class="body">La salud mental comunitaria propone pensar la salud desde una perspectiva colectiva, y no solamente desde el individuo aislado. Vivimos en un contexto marcado por la fragilidad de los vínculos y la tendencia al aislamiento, y esto también forma parte de lo que hay que mirar cuando pensamos en salud mental.</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li>Los padecimientos y problemas de salud mental también pueden relacionarse con las condiciones sociales y con las situaciones que atraviesan las personas y las comunidades, y no únicamente con lo que le pasa a cada una por separado.</li>
+          <li>La comunidad, los vínculos y las redes tienen un papel importante en el cuidado: se trata de recomponer una trama vincular que muchas veces está desarticulada.</li>
+          <li>La promoción y la prevención forman parte del abordaje, junto con la atención de los padecimientos ya instalados.</li>
+          <li>La participación comunitaria y la inclusión social son elementos centrales, sobre todo la de aquellos sectores históricamente discriminados o excluidos.</li>
+          <li>El abordaje comunitario busca recuperar y fortalecer los vínculos y la dimensión colectiva del cuidado, generando espacios de encuentro, de creación y de participación territorial.</li>
+        </ul>
+      </div>
+
+      <p class="body">El material menciona, por ejemplo, la calle como un espacio concreto desde donde pensar la salud comunitaria: una calle recuperada desde la participación, que garantice continuidad de cuidados, la posibilidad de jugar y de encontrarse desde el vínculo y la alegría. También nombra otros espacios posibles: comedores y merenderos comunitarios, festivales y jornadas barriales, asambleas, cooperativas, mateadas en plazas, y espacios donde niñas, niños y jóvenes puedan ser escuchados.</p>
+
+      <div class="reflect-box">
+        <p class="body" style="margin:0; font-family:'Fraunces',serif; font-weight:600; color:var(--primary-dark);">Cuidar la salud mental también implica cuidar los vínculos, los espacios de encuentro y las redes que construimos en comunidad.</p>
+      </div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-comunitaria-murua.pdf" target="_blank">Salud mental comunitaria — Sebastián Murua, Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- REDES, VÍNCULOS Y PARTICIPACIÓN -->
+    <div class="mod-section" id="sec-sm-redes-vinculos">
+      <p class="mod-eyebrow">Cuidar entre varias</p>
+      <h3>Redes, vínculos y participación</h3>
+      <p class="body">Desde una perspectiva comunitaria, las redes y los vínculos no son un detalle secundario: forman parte de las estrategias de cuidado en salud mental. La comunidad puede generar espacios donde las personas se encuentren, participen y sean escuchadas, y esos espacios ayudan a construir y fortalecer redes vinculares.</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li>La participación comunitaria puede favorecer la inclusión social.</li>
+          <li>Los espacios de encuentro permiten construir y fortalecer redes vinculares.</li>
+          <li>Los vínculos forman parte de las estrategias comunitarias de cuidado.</li>
+          <li>La comunidad puede generar espacios donde las personas puedan encontrarse, participar y ser escuchadas.</li>
+          <li>Los espacios colectivos pueden contribuir a recuperar formas comunitarias de cuidado.</li>
+        </ul>
+      </div>
+
+      <p class="body">El material menciona algunos ejemplos concretos de este tipo de espacios:</p>
+      <div class="mod-chips">
+        <span class="mod-chip" style="cursor:default;">Espacios recreativos y artísticos</span>
+        <span class="mod-chip" style="cursor:default;">Comedores y merenderos comunitarios</span>
+        <span class="mod-chip" style="cursor:default;">Festivales y jornadas barriales</span>
+        <span class="mod-chip" style="cursor:default;">Asambleas</span>
+        <span class="mod-chip" style="cursor:default;">Cooperativas</span>
+        <span class="mod-chip" style="cursor:default;">Encuentros en plazas</span>
+        <span class="mod-chip" style="cursor:default;">Espacios para niñas, niños y jóvenes</span>
+      </div>
+
+      <div class="reflect-box" style="margin-top:24px;">
+        <h4>Pensemos juntas</h4>
+        <p class="body" style="margin:0 0 10px;">¿Qué espacios de encuentro y participación existen en nuestra comunidad?</p>
+        <textarea class="reflect-textarea" placeholder="Escribí tu respuesta acá (no se guarda, es solo para pensar en el momento)"></textarea>
+      </div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-comunitaria-murua.pdf" target="_blank">Salud mental comunitaria — Sebastián Murua, Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- PROMOCIÓN Y PREVENCIÓN EN SALUD MENTAL -->
+    <div class="mod-section" id="sec-sm-promocion-prevencion">
+      <p class="mod-eyebrow">No solo frente a la crisis</p>
+      <h3>Promoción y prevención en salud mental</h3>
+      <p class="body">Desde una perspectiva comunitaria, la salud mental no se aborda solamente cuando ya apareció un padecimiento o una situación de crisis. La promoción y la prevención forman parte central de este abordaje, junto con la atención cuando hace falta.</p>
+
+      <div class="reflect-box">
+        <p class="body" style="margin:0;">Promover la salud mental implica, sobre todo, generar condiciones: condiciones que favorezcan la participación, los vínculos y la inclusión, antes de que el malestar se instale o se profundice.</p>
+      </div>
+
+      <p class="body">Según el material, esto se traduce en un conjunto de tareas que van de la mano entre sí:</p>
+      <div class="reflect-box">
+        <ul>
+          <li><strong>Promoción y prevención</strong>, pensadas junto a la atención y no como algo aparte de ella.</li>
+          <li><strong>Participación comunitaria</strong>, como forma de sostener este tipo de abordaje.</li>
+          <li><strong>Inclusión social</strong>, especialmente de los sectores históricamente discriminados o excluidos.</li>
+          <li><strong>Construcción de redes</strong> y <strong>fortalecimiento de vínculos</strong>, como parte de las estrategias de cuidado.</li>
+          <li><strong>Generación de espacios de encuentro</strong>, donde las personas puedan participar y ser escuchadas.</li>
+          <li><strong>Recuperación de formas colectivas de cuidado</strong>, frente a la fragmentación y el aislamiento.</li>
+        </ul>
+      </div>
+
+      <p class="body" style="font-size:13.5px;">En definitiva, promover la salud mental es también una forma de cuidado que no espera a que surja una crisis para actuar.</p>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-comunitaria-murua.pdf" target="_blank">Salud mental comunitaria — Sebastián Murua, Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- ESTIGMA E INCLUSIÓN -->
+    <div class="mod-section" id="sec-sm-estigma-inclusion">
+      <p class="mod-eyebrow">Una mirada que incluye</p>
+      <h3>Estigma e inclusión</h3>
+      <p class="body">El estigma se relaciona con un atributo que hace que una persona sea vista como diferente de las demás, dándole un lugar de menor importancia dentro de la comunidad. Es una construcción social, basada en el prejuicio y el estereotipo, que trae consigo sentimientos negativos o de inferioridad hacia la persona afectada.</p>
+
+      <div class="reflect-box">
+        <p class="body" style="margin:0;">Los prejuicios y los estereotipos no quedan solo en la idea: cuando se sostienen socialmente, pueden favorecer situaciones concretas de exclusión hacia las personas que atraviesan un padecimiento de salud mental, apartándolas de espacios, vínculos y oportunidades que sí tiene el resto de la comunidad.</p>
+      </div>
+
+      <p class="body">Por eso, el material plantea que la promoción de la salud mental debe ser inclusiva con las personas que atraviesan un padecimiento mental: no se trata de pensar la comunidad de un lado y a estas personas del otro, sino de incluirlas como parte de esa misma comunidad, en el acompañamiento y en los espacios de encuentro que se construyan.</p>
+
+      <p class="body">Una perspectiva comunitaria de la salud mental, entonces, no puede pensarse sin favorecer la inclusión y evitar la discriminación: hacen falta espacios donde quepan las formas de vida y de sufrimiento que no encajan en lo que se considera "normal", en lugar de apartarlas.</p>
+
+      <div class="reflect-box">
+        <h4>El aporte de las promotoras y promotores</h4>
+        <p class="body" style="margin:0;">Sin que esto implique asumir un rol profesional o clínico, las promotoras y promotores de salud pueden contribuir a esta mirada inclusiva desde su tarea cotidiana: estando atentas a sus propios prejuicios, cuidando cómo se habla de las personas que atraviesan un padecimiento de salud mental, y ayudando a que los espacios comunitarios sean lugares donde estas personas puedan participar como una más.</p>
+      </div>
+
+      <div class="reflect-box" style="margin-top:24px;">
+        <h4>Para pensar</h4>
+        <p class="body" style="margin:0 0 10px;">¿Qué podemos hacer desde nuestros espacios comunitarios para favorecer una mirada más inclusiva sobre la salud mental?</p>
+        <textarea class="reflect-textarea" placeholder="Escribí tu respuesta acá (no se guarda, es solo para pensar en el momento)"></textarea>
+      </div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-comunitaria-murua.pdf" target="_blank">Salud mental comunitaria — Sebastián Murua, Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- SALUD MENTAL Y DERECHOS -->
+    <div class="mod-section" id="sec-sm-derechos-murua">
+      <p class="mod-eyebrow">Una perspectiva de derechos</p>
+      <h3>Salud mental y derechos</h3>
+      <p class="body">El material propone pensar la salud mental también desde una perspectiva de derechos, y no únicamente desde la enfermedad o el diagnóstico. Las personas que atraviesan un padecimiento de salud mental son, ante todo, sujetos de derechos.</p>
+
+      <div class="reflect-box">
+        <p class="body" style="margin:0;">A fines de 2010, en Argentina se promulgó la Ley Nacional de Salud Mental y Adicciones, que representa un avance importante hacia una perspectiva comunitaria: promueve el cierre de los manicomios, otorga derechos a las personas con un padecimiento de salud mental, enmarca esta tarea dentro de la Atención Primaria de la Salud, y amplía el eje de intervención desde la enfermedad hacia la promoción de la salud.</p>
+      </div>
+
+      <ul style="margin:16px 0 0; padding-left:20px;" class="body">
+        <li>La salud mental se relaciona con la Atención Primaria de la Salud, y no queda reservada a espacios de encierro o de internación.</li>
+        <li>El Estado tiene la responsabilidad última de garantizar el derecho a la salud mental.</li>
+        <li>Los equipos de salud tienen un papel importante para garantizar ese acceso y ese cuidado, trabajando en centros de salud y hospitales desde esta perspectiva.</li>
+      </ul>
+
+      <p class="body" style="font-size:13px; color:var(--muted); margin-top:18px;">Esta sección resume ideas generales presentes en el material y no constituye asesoramiento jurídico. Para conocer el contenido específico de la ley, es necesario recurrir a su texto oficial o a profesionales del derecho.</p>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-comunitaria-murua.pdf" target="_blank">Salud mental comunitaria — Sebastián Murua, Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- EL TRABAJO COMUNITARIO EN SALUD MENTAL -->
+    <div class="mod-section" id="sec-sm-trabajo-comunitario">
+      <p class="mod-eyebrow">Varias miradas, una misma tarea</p>
+      <h3>El trabajo comunitario en salud mental</h3>
+      <p class="body">Los problemas de salud mental no pueden abordarse desde un único saber. La perspectiva comunitaria requiere una mirada interdisciplinaria, donde distintas piezas se van articulando entre sí:</p>
+
+      <div class="reflect-box">
+        <p style="margin:0;">La <strong>comunidad</strong>, los <strong>equipos de salud</strong> con sus diferentes <strong>disciplinas</strong>, la <strong>participación</strong> de quienes forman parte de un territorio, la construcción de <strong>redes</strong>, y las acciones de <strong>promoción y prevención</strong> no funcionan por separado: se sostienen unas a otras. Un equipo de salud sin comunidad, o una comunidad sin redes ni participación, difícilmente puedan sostener un abordaje de salud mental a largo plazo.</p>
+      </div>
+
+      <p class="body">Como plantea el material, este movimiento saca del centro a una sola disciplina y ubica ahí, juntas, a la comunidad, al equipo de salud con su multiplicidad de saberes, y a la persona que atraviesa la situación. Se trata de incluir no solo a quienes usan los servicios de salud mental, sino a la comunidad en su conjunto en el acompañamiento de los problemas psicosociales.</p>
+
+      <div class="reflect-box">
+        <h4>El rol de las promotoras y promotores de salud</h4>
+        <p class="body" style="margin:0 0 10px;">Dentro de este trabajo interdisciplinario, las promotoras y promotores de salud cumplen un rol importante, sin que esto implique diagnosticar, tratar o indicar medicación: eso corresponde a los equipos de salud formales.</p>
+        <ul style="margin:0;">
+          <li><strong>Acompañar</strong> a las personas y a la comunidad en su cotidianeidad.</li>
+          <li><strong>Escuchar</strong>, sin juzgar ni apurar.</li>
+          <li><strong>Favorecer la participación</strong> en los espacios comunitarios.</li>
+          <li><strong>Fortalecer vínculos</strong> y redes dentro del territorio.</li>
+          <li><strong>Acercar a las personas a los recursos disponibles</strong>, cuando haga falta.</li>
+          <li><strong>Trabajar articuladamente</strong> con los equipos de salud y con la comunidad, más que de forma aislada.</li>
+        </ul>
+      </div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-comunitaria-murua.pdf" target="_blank">Salud mental comunitaria — Sebastián Murua, Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- SALUD MENTAL Y CRISIS -->
+    <div class="mod-section" id="sec-sm-crisis">
+      <p class="mod-eyebrow">Otra manera de mirarlo</p>
+      <h3>Salud mental y crisis</h3>
+      <p class="body">Todas las personas tenemos salud mental: puede estar mejor, peor, o variar mucho de un momento a otro. Solemos tenerla en cuenta recién cuando aparece un problema, como si el resto del tiempo no fuera algo que merece atención. Eso nos deja poco preparadas para cuando una situación se vuelve compleja, y nos hace olvidar que el sufrimiento psíquico es mucho más común de lo que solemos creer.</p>
+
+      <div class="reflect-box">
+        <p class="body" style="margin:0;">Por eso, lo ideal no es reaccionar recién cuando alguien "entra en crisis", sino aprender a cuidarnos entre todas de manera cotidiana — antes de que una situación se complique.</p>
+      </div>
+
+      <p class="body">El sufrimiento psíquico puede relacionarse con situaciones muy distintas: cuestiones laborales, conflictos familiares, el consumo de sustancias, el final de una relación, el desempleo, o experiencias difíciles vividas en la infancia, entre muchas otras. No hay una única causa, y muchas veces se combinan varios factores a la vez.</p>
+
+      <div class="reflect-box">
+        <h4>El entorno también cuida</h4>
+        <p class="body" style="margin:0;">El apoyo cotidiano de la familia, las amistades, compañeras de trabajo o de casa es una parte importante del cuidado en salud mental. No reemplaza a la ayuda profesional cuando hace falta, pero tampoco alcanza con que exista esa ayuda profesional: el sostén del entorno cercano hace una diferencia real.</p>
+      </div>
+
+      <div class="pending-note" style="background:var(--primary-light); border-color:var(--line); color:var(--primary-dark);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>Una crisis de salud mental puede ser compleja, y no existe una única respuesta válida para todas las situaciones. Cada caso es distinto, y no hay protocolos fijos que sirvan siempre de la misma manera.</span>
+      </div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-saldremos-de-esta.pdf" target="_blank">Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis — Javier Erro, Primera Vocal / Biblioteca Social Hnos. Quero (2016) ↗</a></p>
+    </div>
+
+    <!-- ANTES DE ACOMPAÑAR: ALGUNAS PREGUNTAS -->
+    <div class="mod-section" id="sec-sm-antes-acompanar">
+      <p class="mod-eyebrow">Antes de actuar</p>
+      <h3>Antes de acompañar: algunas preguntas</h3>
+      <p class="body">Antes de intervenir en una situación de sufrimiento psíquico, la guía propone tomarse un momento para pensar en algunas preguntas. No hay una única respuesta correcta, y está bien tomarse el tiempo necesario para responderlas.</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li>¿Por qué quiero ayudar?</li>
+          <li>¿Soy capaz de afrontar esta situación?</li>
+          <li>¿Qué me asusta?</li>
+          <li>¿Tengo algún prejuicio sobre los problemas de salud mental?</li>
+          <li>¿Estoy en un buen momento para apoyar?</li>
+          <li>¿Quiero ayudar o sentirme mejor conmigo misma/o?</li>
+          <li>¿Hay otras personas que puedan acompañar?</li>
+          <li>¿Estoy comprendiendo realmente el sufrimiento de la otra persona?</li>
+        </ul>
+      </div>
+
+      <div class="reflect-box">
+        <h4>Para pensar</h4>
+        <p class="body" style="margin:0 0 10px;">Si querés, podés escribir tus propias respuestas antes de seguir leyendo. No es un test ni tiene respuestas correctas — es solo un espacio para pensar antes de actuar.</p>
+        <textarea class="reflect-textarea" placeholder="Escribí acá lo que te parezca (no se guarda, es solo para pensar en el momento)"></textarea>
+      </div>
+
+      <p class="body">De estas mismas preguntas surgen algunas ideas centrales para tener en cuenta:</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li><strong>Reconocer las propias emociones</strong> frente a la situación, sean cuales sean.</li>
+          <li><strong>No culpabilizar</strong> — ni a la persona, ni a una misma, ni a nadie más.</li>
+          <li><strong>Establecer objetivos realistas</strong>, concretos y fáciles de expresar en palabras.</li>
+          <li><strong>Entender que no existen soluciones predeterminadas</strong> ni protocolos que sirvan para todas las situaciones.</li>
+          <li><strong>Informarse antes de actuar</strong>, con fuentes confiables: profesionales, colectivos de salud mental, u otras personas que hayan atravesado algo similar.</li>
+          <li><strong>Reconocer los propios límites</strong>, y saber que se puede pedir ayuda o dar un paso al costado sin culpa.</li>
+        </ul>
+      </div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-saldremos-de-esta.pdf" target="_blank">Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis — Javier Erro, Primera Vocal / Biblioteca Social Hnos. Quero (2016) ↗</a></p>
+    </div>
+
+    <!-- ALGUNAS FORMAS DE SUFRIMIENTO PSICOLÓGICO -->
+    <div class="mod-section" id="sec-sm-formas-sufrimiento">
+      <p class="mod-eyebrow">Para reconocer, no para diagnosticar</p>
+      <h3>Algunas formas de sufrimiento psicológico</h3>
+      <p class="body">Esta sección tiene una finalidad educativa y orientativa, no diagnóstica. No pretende funcionar como un sistema de clasificación ni sustituir una evaluación profesional: la propia guía aclara que su intención es brindar un conocimiento básico al entorno de una persona, no encasillarla. Para profundizar, siempre conviene recurrir a fuentes profesionales o a colectivos de salud mental, y sobre todo, escuchar a la propia persona.</p>
+      <p class="body" style="font-size:13.5px;">Cada una incluye también algunas ideas de acompañamiento. No son un protocolo universal: la propia guía señala que las situaciones de salud mental son complejas y que no existe una única respuesta que sirva siempre de la misma manera. Son solo puntos de partida para pensar, que hay que adaptar a cada situación concreta.</p>
+
+      <div id="sufrimientoAccordion" style="margin-top:18px;"></div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-saldremos-de-esta.pdf" target="_blank">Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis — Javier Erro, Primera Vocal / Biblioteca Social Hnos. Quero (2016) ↗</a></p>
+    </div>
+
+    <!-- LA IMPORTANCIA DE LA COMUNICACIÓN -->
+    <div class="mod-section" id="sec-sm-comunicacion">
+      <p class="mod-eyebrow">Hablar y escuchar</p>
+      <h3>La importancia de la comunicación</h3>
+      <p class="body">La guía plantea que comunicarnos ayuda a "bajar las cosas al nivel del suelo": muchas veces no hace falta hacer algo extraordinario, sino regirnos por la misma lógica que en cualquier trato con otras personas. Un flujo de información en ambas direcciones —hablar y escuchar— es imprescindible para poder acompañar.</p>
+
+      <h4 style="margin-top:22px;">Escuchar y conversar</h4>
+      <div class="reflect-box">
+        <ul>
+          <li><strong>Escuchar atentamente</strong>, siendo un "recipiente" para lo que la persona necesita contar.</li>
+          <li><strong>Dar el tiempo que haga falta</strong> para que la persona se exprese, sin apurarla.</li>
+          <li><strong>Usar preguntas abiertas</strong>, que no se contesten con un simple sí o no.</li>
+          <li><strong>No juzgar</strong> sus emociones, sus vivencias ni sus acciones.</li>
+          <li><strong>No pretender solucionar todo en una sola conversación.</strong> Es probable que el proceso dure una buena temporada.</li>
+          <li><strong>Preguntar qué necesita la persona</strong>, en términos concretos, aunque eso lleve varias charlas.</li>
+        </ul>
+      </div>
+
+      <h4 style="margin-top:22px;">Cómo expresar nuestra preocupación</h4>
+      <p class="body">La guía recomienda una diferencia simple pero importante a la hora de hablar: expresar cómo nos sentimos nosotras, en lugar de señalar o etiquetar a la otra persona.</p>
+      <div class="reflect-box">
+        <p style="margin:0 0 8px;">Por ejemplo, si algo que hizo o dijo nos hizo sentir mal, conviene evitar frases que empiecen con <strong>"vos sos..."</strong> o <strong>"vos siempre hacés..."</strong> — es mejor usar frases que empiecen con <strong>"yo me siento..."</strong>.</p>
+        <p style="margin:0;">Se puede criticar una conducta puntual, pero sin invalidar a la persona en su totalidad. Y conviene elegir un buen momento para decirlo, más que hacerlo apenas surge la emoción.</p>
+      </div>
+
+      <h4 style="margin-top:22px;">Respetar los límites</h4>
+      <p class="body">Acompañar no significa asumir responsabilidades ilimitadas. Es importante ofrecer un apoyo realista y dejar claros, desde el principio, los propios límites de tiempo, intimidad y energía. Reconocer estos límites no es abandonar a la persona: otras personas del entorno pueden tomar el relevo, y siempre existe la posibilidad de volver a involucrarse más adelante.</p>
+
+      <h4 style="margin-top:22px;">¿Cómo lo dirías?</h4>
+      <p class="body" style="font-size:13.5px;">Elegí, en cada situación, la opción que te parezca que favorece mejor la comunicación.</p>
+      <div id="comunicaSituaciones" style="margin-top:12px;"></div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-saldremos-de-esta.pdf" target="_blank">Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis — Javier Erro, Primera Vocal / Biblioteca Social Hnos. Quero (2016) ↗</a></p>
+    </div>
+
+    <!-- RECURSOS PARA ACOMPAÑAR -->
+    <div class="mod-section" id="sec-sm-recursos">
+      <p class="mod-eyebrow">Herramientas, no recetas</p>
+      <h3>Recursos para acompañar</h3>
+      <p class="body">La guía presenta algunas herramientas que pueden ser útiles para acompañar, aclarando que no se trata de aplicarlas todas ni al pie de la letra, sino de tomar ideas y adaptarlas a cada situación concreta. Nada de esto puede hacerse si la persona involucrada no quiere: siempre hay que ser muy dialogantes al planificar junto a ella, y muy respetuosas con lo que decida.</p>
+
+      <h4 style="margin-top:22px;">Pactos de cuidado</h4>
+      <div class="reflect-box">
+        <p style="margin:0 0 8px;">Se elaboran mientras la persona está bien, para dejar acordado con anticipación qué tipo de ayuda necesita cuando esté pasando un momento difícil y cómo hacerla efectiva. Es útil escribirlo, como si fuera un pequeño acuerdo, porque no siempre da ganas de aceptar ayuda en el momento, aunque se sepa que hace bien.</p>
+          <p style="margin:0;">También el entorno puede tener por escrito qué ayuda se compromete a dar. El pacto debe especificar hasta qué punto hace falta el acuerdo de la persona en el momento (por ejemplo, si una salida a caminar se propone siempre o solo bajo ciertas condiciones), y si se va a contar con ayuda profesional o no.</p>
+      </div>
+
+      <h4 style="margin-top:22px;">Concretar situaciones</h4>
+      <div class="reflect-box">
+        <p style="margin:0;">Puede ser útil hacer, junto con la persona, una lista de las situaciones concretas que aumentan su malestar, y pensar junto a ella posibles estrategias frente a cada una — tanto las que ya demostraron funcionar como las que podrían funcionar. Cuanto más concretas sean estas estrategias, más fáciles de recordar y de usar en el momento en que hagan falta.</p>
+      </div>
+
+      <h4 style="margin-top:22px;">Grupo de Apoyo Mutuo (GAM)</h4>
+      <p class="body">Son espacios donde personas con sufrimiento psíquico se reúnen para apoyarse entre sí. A veces alguna profesional participa puntualmente para algo específico, pero en general el grupo es gestionado por sus propias integrantes.</p>
+      <div class="reflect-box">
+        <ul>
+          <li><strong>Apoyo entre pares:</strong> quienes participan comparten, en mayor o menor medida, experiencias de sufrimiento psíquico.</li>
+          <li><strong>Horizontalidad:</strong> no hay una jerarquía fija entre quienes forman parte del grupo.</li>
+          <li><strong>Protagonismo de sus integrantes:</strong> el rumbo del grupo lo definen sus propias participantes, más allá de que alguna vez colabore alguna profesional.</li>
+          <li><strong>Espacio de seguridad:</strong> el formato puede variar mucho (grupos pequeños o grandes, abiertos o cerrados, periódicos o puntuales), pero siempre buscan ser un lugar seguro para compartir.</li>
+        </ul>
+      </div>
+      <p class="body" style="font-size:13.5px;">Se puede sumar a un GAM ya formado, o armar uno nuevo: un pequeño grupo con ganas de compartir experiencias y apoyarse ya alcanza para empezar.</p>
+
+      <h4 style="margin-top:22px;">Acompañamiento</h4>
+      <p class="body">Cuando ni la persona ni quienes la rodean pueden cambiar la situación en un momento dado, el acompañamiento pasa a ser central. Puede organizarse de muchas maneras, siempre que la persona esté de acuerdo y se negocien con ella algunos aspectos:</p>
+      <div class="reflect-box">
+        <ul>
+          <li><strong>Frecuencia:</strong> desde una vez por semana hasta varias veces al día, o incluso "a demanda" — aunque suele ser más sostenible tener una pauta acordada de antemano.</li>
+          <li><strong>Quién:</strong> qué personas se van a encargar, si va una sola persona o se organizan turnos entre varias.</li>
+          <li><strong>Qué:</strong> en qué va a consistir — salir a caminar, acompañar a un centro de salud, hacer compañía en casa, ayudar con alguna cuestión doméstica o académica, entre otras posibilidades.</li>
+          <li><strong>Disponibilidad:</strong> cuánto tiempo puede aportar cada una, y bajo qué condiciones.</li>
+        </ul>
+      </div>
+      <p class="body" style="font-size:13.5px;">Como idea general: estar ahí, prevenir conductas dañinas si las hubiera, promover conductas saludables, hablar y escuchar sin juzgar — y no imponer el acompañamiento, salvo en situaciones de riesgo alto.</p>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-saldremos-de-esta.pdf" target="_blank">Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis — Javier Erro, Primera Vocal / Biblioteca Social Hnos. Quero (2016) ↗</a></p>
+    </div>
+
+    <!-- FÁRMACOS Y SALUD MENTAL (guía) -->
+    <div class="mod-section" id="sec-sm-farmacos-guia">
+      <p class="mod-eyebrow">Un tema para conversar, no para resolver solas</p>
+      <h3>Fármacos y salud mental</h3>
+      <p class="body">Un psicofármaco es distinto de lo que solemos entender por medicamento: su objetivo no es "curar" una enfermedad, sino ayudar a mitigar el malestar y reducir determinados síntomas. Esta diferencia es importante para tener expectativas realistas sobre lo que la medicación puede y no puede hacer.</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li><strong>Pueden ayudar a reducir el malestar</strong> y ciertos síntomas, funcionando muchas veces como un sostén para poder continuar con la vida cotidiana.</li>
+          <li><strong>Pueden tener efectos secundarios</strong> y, en algunos casos, generar dependencia. No hay una respuesta única: cada persona vive los efectos de manera distinta, y por eso cada una va evaluando qué le hace bien.</li>
+          <li><strong>Es fundamental recibir información clara</strong> sobre lo que se está por tomar: para qué sirve, qué efectos secundarios puede tener, si puede generar dependencia, y qué pasa si se combina con otros psicofármacos. Cualquier duda debería quedar resuelta antes de empezar a tomarlos.</li>
+          <li><strong>La persona debe participar en las decisiones</strong> sobre su propio tratamiento: es ella quien decide si tomar o no un fármaco. Por eso conviene tener bien hablado —o incluso por escrito— qué se va a tomar, cuánto y durante cuánto tiempo, sobre todo pensando en los momentos en que cueste más sostener esa decisión.</li>
+        </ul>
+      </div>
+
+      <p class="body">La guía compara a los psicofármacos con unas muletas: no quitan el dolor de raíz ni aceleran una recuperación por sí solos, pero pueden ayudar a sostenerse mientras se transita un momento difícil. Que una persona esté tomando medicación no significa que deba dejar de recibir apoyo de su entorno — al contrario, puede ser uno de los momentos en que más lo necesite.</p>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-saldremos-de-esta.pdf" target="_blank">Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis — Javier Erro, Primera Vocal / Biblioteca Social Hnos. Quero (2016) ↗</a></p>
+    </div>
+
+    <!-- LA AYUDA PROFESIONAL (guía) -->
+    <div class="mod-section" id="sec-sm-ayuda-profesional-guia">
+      <p class="mod-eyebrow">Un rol distinto, no un reemplazo</p>
+      <h3>La ayuda profesional</h3>
+      <p class="body">No siempre hace falta ayuda profesional, pero en muchas situaciones puede ser necesaria — sobre todo cuando la problemática interfiere fuertemente en la vida cotidiana de la persona. Esta es una decisión que le corresponde tomar a la persona que está atravesando la situación, y el entorno puede acompañarla a valorar los pros y los contras, sin apurar ni imponer.</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li><strong>Buscar información</strong> sobre las distintas opciones disponibles y el enfoque de cada profesional, antes de decidir.</li>
+          <li><strong>Poder hacer preguntas</strong> con confianza, sin sentir que molesta.</li>
+          <li><strong>Expresar dudas</strong> abiertamente frente a lo que un profesional propone o receta.</li>
+          <li><strong>Pedir una segunda opinión</strong> si algo no queda claro o no genera confianza.</li>
+          <li><strong>Buscar una atención adecuada</strong>, sabiendo que se tiene derecho a cambiar de profesional si se lo considera necesario, sin que eso tenga que generar culpa.</li>
+        </ul>
+      </div>
+
+      <p class="body">Los profesionales no "curan" por sí solos: dan recursos, herramientas, información, y pueden acompañar a la hora de expresar emociones. Con estas estrategias el sufrimiento puede mitigarse e incluso reducirse mucho, aunque no siempre desaparezca del todo. Por eso, la ayuda profesional y el acompañamiento del entorno cumplen roles distintos y complementarios: uno no reemplaza al otro, y la recuperación no depende únicamente de ninguno de los dos por separado.</p>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-saldremos-de-esta.pdf" target="_blank">Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis — Javier Erro, Primera Vocal / Biblioteca Social Hnos. Quero (2016) ↗</a></p>
+    </div>
+
+    <!-- ACOMPAÑAR SIN ESTAR SOLA/O (cierre de la guía Erro) -->
+    <div class="mod-section" id="sec-sm-acompanar-cierre">
+      <p class="mod-eyebrow">Para cerrar esta parte</p>
+      <h3>Acompañar sin estar sola/o</h3>
+      <p class="body">La guía insiste en una idea de fondo: sin el apoyo de su entorno, a una persona que atraviesa sufrimiento psíquico solo le queda la ayuda profesional — y eso, la mayoría de las veces, no alcanza. El vínculo y el apoyo social son parte central de cómo se puede transitar un momento así.</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li>No dejar sola a la persona ni perder el vínculo con ella es, según la guía, la prioridad por encima de cualquier estrategia puntual.</li>
+          <li>Escuchar y comunicarse —sin apuro, sin juzgar— es una de las formas más concretas de sostener ese vínculo.</li>
+          <li>El entorno puede acompañar, sostener y ayudar, pero no reemplaza a la atención profesional: son roles distintos que se pueden complementar.</li>
+          <li>Quien acompaña también tiene límites, y reconocerlos —así como pedir apoyo o delegar en otras personas cuando hace falta— no es abandonar, sino cuidar el propio proceso.</li>
+          <li>No existe un protocolo para la salud mental: cada situación es distinta, y lo que sirve en un caso puede no servir en otro.</li>
+          <li>Siempre que sea posible, la persona debe conservar el protagonismo sobre su propia vida y sus propias decisiones — es ella quien mejor sabe qué necesita.</li>
+        </ul>
+      </div>
+
+      <p class="body" style="font-family:'Fraunces',serif; font-weight:600; color:var(--primary-dark); font-size:16px;">Acompañar también es cuidar los vínculos y construir, entre varias, redes de apoyo.</p>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-saldremos-de-esta.pdf" target="_blank">Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis — Javier Erro, Primera Vocal / Biblioteca Social Hnos. Quero (2016) ↗</a></p>
+    </div>
+
+    <!-- CÓMO SE PENSÓ HISTÓRICAMENTE LA SALUD MENTAL -->
+    <div class="mod-section" id="sec-sm-historia">
+      <p class="mod-eyebrow">Un poco de historia</p>
+      <h3>¿Cómo se pensó históricamente la salud mental?</h3>
+      <p class="body">Para entender cómo pensamos hoy la salud mental, ayuda hacer un breve recorrido por las concepciones y normativas que regularon este campo. Durante mucho tiempo, en nuestro país, la salud mental fue pensada principalmente de esta manera:</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li>Como una problemática <strong>individual</strong>.</li>
+          <li>Asociada a la "enfermedad mental" y centrada casi exclusivamente en factores <strong>biológicos</strong>.</li>
+          <li>Cargada de <strong>estigmas sociales</strong>, vinculados a representaciones en torno a la "locura", la "incapacidad", la "amenaza" y la "vergüenza".</li>
+          <li>Pensada como un <strong>"estado" imposible de modificar</strong>.</li>
+          <li>Abordada a partir de <strong>instituciones de encierro</strong>, que separaban a las personas de sus comunidades y afectos, incluso durante toda su vida.</li>
+          <li>Reducida a instituciones de encierro forzado y/o prolongado, denominadas "psiquiátricos", "manicomios" o "loqueros".</li>
+          <li>Abordada únicamente desde la <strong>medicalización</strong>, o a partir de intervenciones que vulneraron los derechos de las personas (como el "electroshock" u otras terapias físicas).</li>
+          <li>Delegada a autoridades <strong>policiales y/o judiciales</strong>.</li>
+        </ul>
+      </div>
+
+      <p class="body">Hasta el año 2010, en Argentina, el campo de la salud mental estaba regulado por la <strong>Ley N.º 22.914</strong>, destinada a "personas con deficiencias mentales, toxicómanos y alcohólicos crónicos". Desde esa concepción se hacía énfasis en la insania y la tutela, definiendo a las personas con padecimientos mentales como <strong>objeto de protección</strong>.</p>
+
+      <p class="body">La sanción de la nueva <strong>Ley Nacional de Salud Mental N.º 26.657</strong>, en el año 2010, implicó una nueva forma de entender los padecimientos mentales — empezando por reconocer a las personas como <strong>sujetos de derechos</strong>.</p>
+
+      <div class="compare-grid">
+        <div class="compare-card trad">
+          <h4>Mirada tradicional</h4>
+          <p>La persona con padecimiento mental es un objeto de protección. Se prioriza la insania y la tutela, muchas veces desde el encierro y separada de su comunidad.</p>
+        </div>
+        <div class="compare-card nueva">
+          <h4>Nueva perspectiva (Ley 26.657)</h4>
+          <p>La persona con padecimiento mental es un sujeto de derechos. Se prioriza su integración familiar, laboral y comunitaria, con un abordaje que respeta su autonomía.</p>
+        </div>
+      </div>
+
+      <p class="body" style="font-size:13.5px; margin-top:16px;">Este pasaje —de objeto de protección a sujeto de derechos— es la base sobre la que se apoya el resto de este taller.</p>
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- PERSONAS COMO SUJETOS DE DERECHOS -->
+    <div class="mod-section" id="sec-sm-derechos">
+      <p class="mod-eyebrow">Marco de derechos</p>
+      <h3>Personas como sujetos de derechos</h3>
+      <p class="body">La Ley Nacional de Salud Mental N.º 26.657 reconoce a las personas con padecimientos mentales como sujetos de derechos — no como objetos de protección o de tutela. Estos son algunos de los derechos que establece:</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li>Recibir atención sanitaria y social integral y humanizada.</li>
+          <li>Acceso gratuito, igualitario y equitativo a esa atención.</li>
+          <li>Preservar su identidad y su intimidad.</li>
+          <li>Recibir la alternativa terapéutica más conveniente, que menos restrinja sus derechos y libertades.</li>
+          <li>Que se promueva su integración familiar, laboral y comunitaria.</li>
+          <li>Estar acompañada, antes, durante y después del tratamiento, por familiares, otros afectos, o por la persona que designe.</li>
+          <li>Recibir información adecuada y comprensible sobre sus derechos, su salud y su tratamiento.</li>
+          <li>Participar en las decisiones relacionadas con su atención y su tratamiento, dentro de sus posibilidades.</li>
+          <li>Que el padecimiento mental no sea considerado un estado inmodificable.</li>
+        </ul>
+      </div>
+
+      <div class="pending-note" style="background:var(--primary-light); border-color:var(--line); color:var(--primary-dark);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>En los casos de internación prolongada, sus condiciones deben ser supervisadas periódicamente por organismos de revisión.</span>
+      </div>
+
+      <p class="body" style="font-size:13.5px;">Poner el foco en estos derechos implica también reconocer que, durante mucho tiempo, fueron vulnerados.</p>
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- LEY NACIONAL DE SALUD MENTAL 26.657 -->
+    <div class="mod-section" id="sec-sm-ley">
+      <p class="mod-eyebrow">Marco normativo</p>
+      <h3>Ley Nacional de Salud Mental N.º 26.657</h3>
+      <p class="body">Sancionada en 2010, esta ley cambió la forma de entender los padecimientos mentales en Argentina. Estos son sus principales aportes, explicados de manera sencilla:</p>
+
+      <div class="reflect-box">
+        <ul>
+          <li><strong>Derecho a la protección de la salud mental</strong> y al pleno goce de los derechos humanos de las personas con padecimiento mental.</li>
+          <li><strong>La salud mental como proceso</strong>, y no como un estado fijo — en el que intervienen componentes históricos, socioeconómicos, biológicos y psicológicos.</li>
+          <li><strong>Presunción de capacidad</strong>: se presume que toda persona tiene capacidad, salvo que se demuestre lo contrario mediante los procedimientos correspondientes.</li>
+          <li><strong>Evaluación interdisciplinaria</strong>: cualquier valoración sobre riesgo o incapacidad debe surgir de una evaluación de un equipo interdisciplinario, en un momento determinado — no de un diagnóstico aislado.</li>
+          <li><strong>Abordaje interdisciplinario e intersectorial</strong>, basado en los principios de la Atención Primaria de la Salud.</li>
+          <li>Prioridad de las estrategias que favorecen la <strong>integración familiar, laboral y comunitaria</strong>.</li>
+        </ul>
+      </div>
+
+      <div class="reflect-box">
+        <h4 style="color:var(--clay);">No corresponde diagnosticar solamente a partir de:</h4>
+        <ul>
+          <li>La situación política o socioeconómica de la persona.</li>
+          <li>Su pertenencia a un grupo cultural, racial o religioso.</li>
+          <li>Demandas familiares o laborales.</li>
+          <li>La falta de adecuación a valores o creencias predominantes en su comunidad.</li>
+          <li>Su elección o identidad sexual.</li>
+          <li>El antecedente de haber tenido un tratamiento o una hospitalización.</li>
+        </ul>
+      </div>
+
+      <div class="pending-note" style="background:var(--primary-light); border-color:var(--line); color:var(--primary-dark);">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        <span>La existencia de un diagnóstico, por sí solo, no permite presumir riesgo de daño ni incapacidad. Eso solo puede surgir de una evaluación interdisciplinaria de cada situación particular.</span>
+      </div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- ESTEREOTIPOS, PREJUICIOS, ESTIGMA Y DISCRIMINACIÓN -->
+    <div class="mod-section" id="sec-sm-estigma">
+      <p class="mod-eyebrow">Mirar con cuidado</p>
+      <h3>Estereotipos, prejuicios, estigma y discriminación</h3>
+      <p class="body">Las representaciones sociales sobre la salud mental suelen estar cargadas de prejuicios que generan estigma sobre las personas. Pero, ¿de qué hablamos exactamente cuando hablamos de estereotipos, prejuicios, estigma y discriminación? Estos cuatro conceptos están relacionados entre sí, y suelen darse en cadena:</p>
+
+      <div class="estigma-flow">
+        <div class="estigma-card">
+          <span class="num">1</span>
+          <h4>Estereotipos sociales</h4>
+          <p>Creencias sobre determinados grupos que les atribuyen ciertas características a quienes los conforman.</p>
+          <p class="ejemplo">Ej.: "las personas con padecimientos mentales son…"</p>
+        </div>
+        <div class="estigma-arrow">→</div>
+        <div class="estigma-card">
+          <span class="num">2</span>
+          <h4>Prejuicio</h4>
+          <p>Cuando esos estereotipos están ligados a ideas negativas sobre ese grupo.</p>
+          <p class="ejemplo">Ej.: "…son imposibles de reinsertar en la sociedad."</p>
+        </div>
+        <div class="estigma-arrow">→</div>
+        <div class="estigma-card">
+          <span class="num">3</span>
+          <h4>Estigmatización</h4>
+          <p>Cuando esas ideas negativas se incorporan a la forma en que se piensa socialmente a un grupo, o a la propia identidad de una persona.</p>
+          <p class="ejemplo">Ej.: "Yo estoy loco/a y por eso..."</p>
+        </div>
+        <div class="estigma-arrow">→</div>
+        <div class="estigma-card">
+          <span class="num">4</span>
+          <h4>Discriminación</h4>
+          <p>Cuando esas ideas y prejuicios se traducen en acciones de rechazo hacia un grupo o una persona.</p>
+          <p class="ejemplo">Ej.: "no me relaciono con esa persona porque está loca..."</p>
+        </div>
+      </div>
+
+      <div class="reflect-box" style="margin-top:22px;">
+        <p class="body" style="margin:0;">Problematizar estas ideas arraigadas socialmente sobre la salud mental ayuda a combatir los prejuicios que llevan a la estigmatización y la discriminación de muchas personas. Por eso vale la pena preguntarse, como promotora o promotor, qué ideas circulan en la propia comunidad — y cómo se nombran las situaciones de salud mental en el día a día.</p>
+      </div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- CÓMO SE ABORDA LA SALUD MENTAL -->
+    <div class="mod-section" id="sec-sm-abordaje">
+      <p class="mod-eyebrow">Modalidades de atención</p>
+      <h3>¿Cómo se aborda la salud mental?</h3>
+      <p class="body">La atención en salud mental debe estar a cargo de un <strong>equipo interdisciplinario</strong>, que puede incluir:</p>
+
+      <div class="mod-chips" style="margin-top:6px;">
+        <span class="mod-chip" style="cursor:default;">Psicología</span>
+        <span class="mod-chip" style="cursor:default;">Psiquiatría</span>
+        <span class="mod-chip" style="cursor:default;">Trabajo social</span>
+        <span class="mod-chip" style="cursor:default;">Enfermería</span>
+        <span class="mod-chip" style="cursor:default;">Terapia ocupacional</span>
+        <span class="mod-chip" style="cursor:default;">Otras disciplinas o campos pertinentes</span>
+      </div>
+
+      <div class="reflect-box" style="margin-top:18px;">
+        <p class="body" style="margin:0;">El proceso de atención debe realizarse <strong>preferentemente fuera del ámbito de internación hospitalaria</strong>, dentro de un abordaje interdisciplinario e intersectorial, basado en los principios de la Atención Primaria de la Salud.</p>
+      </div>
+
+      <div class="reflect-box">
+        <h4>El abordaje debe orientarse a:</h4>
+        <ul>
+          <li><strong>Reforzar</strong> los lazos sociales existentes.</li>
+          <li><strong>Restituir</strong> los lazos sociales que se hayan debilitado o perdido.</li>
+          <li><strong>Promover</strong> nuevos lazos sociales.</li>
+        </ul>
+      </div>
+
+      <p class="body" style="font-size:13.5px;">La atención no se piensa desde una sola institución ni desde una sola disciplina: es un trabajo compartido, que se sostiene en los vínculos de la persona con su comunidad.</p>
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- DISPOSITIVOS DE ABORDAJE -->
+    <div class="mod-section" id="sec-sm-dispositivos">
+      <p class="mod-eyebrow">Herramientas comunitarias</p>
+      <h3>Dispositivos de abordaje</h3>
+      <p class="body">La Ley de Salud Mental promueve el desarrollo de distintos dispositivos, pensados para favorecer la inclusión familiar, social, laboral y comunitaria de las personas — más allá del consultorio o la institución:</p>
+
+      <div class="gapa-grid" style="margin-top:20px;">
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🏥</span><span>Consultas ambulatorias</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🤝</span><span>Servicios de inclusión social y laboral</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🏠</span><span>Atención domiciliaria supervisada</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🧑</span><span>Apoyo a las personas</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">👨‍👩‍👧</span><span>Apoyo a grupos familiares y comunitarios</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">📣</span><span>Servicios de promoción y prevención en salud mental</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🏘️</span><span>Casas de convivencia</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">☀️</span><span>Hospitales de día</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🛠️</span><span>Cooperativas de trabajo</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🎓</span><span>Centros de capacitación sociolaboral</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🌱</span><span>Emprendimientos sociales</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🏡</span><span>Hogares</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">👪</span><span>Familias sustitutas</span></div>
+      </div>
+
+      <div class="reflect-box" style="margin-top:20px;">
+        <p class="body" style="margin:0;">Ninguno de estos dispositivos reemplaza a los demás: forman parte de una red pensada para acompañar a cada persona según su situación, priorizando siempre su integración familiar, social, laboral y comunitaria por sobre el encierro o el aislamiento.</p>
+      </div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- CONSENTIMIENTO INFORMADO -->
+    <div class="mod-section" id="sec-sm-consentimiento">
+      <p class="mod-eyebrow">Un derecho transversal</p>
+      <h3>Consentimiento informado</h3>
+      <p class="body">El consentimiento informado rige para <strong>todo tipo de intervenciones</strong> en salud mental. Esto significa que la persona debe poder recibir información adecuada y comprensible sobre lo que se le propone, antes de que esa intervención se lleve adelante.</p>
+      <div class="reflect-box">
+        <p class="body" style="margin:0;">Las personas con discapacidad tienen derecho a recibir esa información a través de <strong>medios y tecnologías adecuadas</strong> para su comprensión.</p>
+      </div>
+      <p class="body" style="font-size:13.5px;">El consentimiento informado no es un trámite: es una forma concreta de sostener la autonomía de la persona sobre su propio proceso de atención.</p>
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- MEDICACIÓN Y TRATAMIENTOS -->
+    <div class="mod-section" id="sec-sm-medicacion">
+      <p class="mod-eyebrow">Cuidados en el tratamiento</p>
+      <h3>Medicación y tratamientos</h3>
+      <p class="body">La Ley de Salud Mental también establece condiciones claras sobre el uso de la medicación:</p>
+      <div class="reflect-box">
+        <ul>
+          <li>Debe responder a las <strong>necesidades fundamentales</strong> de la persona.</li>
+          <li>Se administra exclusivamente con <strong>fines terapéuticos</strong>.</li>
+          <li><strong>Nunca</strong> como castigo.</li>
+          <li><strong>Nunca</strong> por conveniencia de terceros.</li>
+          <li><strong>Nunca</strong> para suplir la necesidad de acompañamiento terapéutico o de cuidados especiales.</li>
+          <li>Su indicación y renovación requieren <strong>evaluaciones profesionales</strong> pertinentes.</li>
+          <li>La renovación <strong>no debe ser automática</strong>.</li>
+          <li>Los tratamientos psicofarmacológicos deben desarrollarse en el marco de <strong>abordajes interdisciplinarios</strong>.</li>
+        </ul>
+      </div>
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- ADICCIONES Y SALUD MENTAL -->
+    <div class="mod-section" id="sec-sm-adicciones">
+      <p class="mod-eyebrow">Un mismo marco de derechos</p>
+      <h3>Adicciones y salud mental</h3>
+      <p class="body">Las adicciones forman parte de las políticas de salud mental. Las personas con uso problemático de drogas —legales o ilegales— tienen los mismos derechos y garantías que establece la Ley Nacional de Salud Mental en su relación con los servicios de salud.</p>
+      <div class="reflect-box">
+        <p class="body" style="margin:0;">Esto significa que, también en estas situaciones, rige todo lo desarrollado en este taller: la persona es un sujeto de derechos, el abordaje debe ser interdisciplinario, y el objetivo es sostener y fortalecer sus vínculos, no aislarla.</p>
+      </div>
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- PAUTAS DE ALARMA -->
+    <div class="mod-section" id="sec-sm-pautas-alarma">
+      <p class="mod-eyebrow">Reconocer señales</p>
+      <h3>¿Cuándo puede ser necesario consultar en salud mental?</h3>
+      <p class="body">Según la Organización Mundial de la Salud (OMS), un padecimiento mental se caracteriza por una afectación de la actividad intelectual, del estado de ánimo o del comportamiento. Determinadas manifestaciones pueden indicar que una persona está atravesando un momento de malestar, y que puede ser necesario realizar una consulta en un servicio de salud mental.</p>
+
+      <div class="gapa-grid" style="margin-top:20px;">
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">😴</span><span>Físicas: alteraciones del sueño</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">💔</span><span>Afectivas: tristeza, angustia, miedo, ansiedad</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🧩</span><span>Cognitivas: dificultad para concentrarse, alteraciones de la memoria</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🚶</span><span>Del comportamiento: conducta agresiva, dificultad para tareas cotidianas, consumo problemático de sustancias, aislamiento o ensimismamiento</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">👁️</span><span>Perceptivas: ver imágenes, u oír voces o ruidos que otras personas no perciben</span></div>
+        <div class="gapa-item" style="cursor:default;"><span class="ic" aria-hidden="true" style="font-size:22px;">🌀</span><span>Otras manifestaciones: ideas suicidas o de muerte, pensamientos obsesivos, conductas compulsivas</span></div>
+      </div>
+
+      <div class="reflect-box" style="margin-top:22px;">
+        <h4>¿Qué podemos hacer?</h4>
+        <p class="body" style="margin:0 0 10px;">Ante estas manifestaciones, puede ser necesaria una consulta en salud mental para que la persona sea evaluada por un/a especialista — ya sea por consultorios externos o por un servicio de urgencias.</p>
+        <p class="body" style="margin:0;">También es importante tener en cuenta que esa persona precisa acompañamiento cercano y permanente de sus seres queridos, y que probablemente esté atravesando un momento de mucha angustia, además de las manifestaciones mencionadas.</p>
+      </div>
+
+      <div class="pending-note" style="background:var(--clay-light); border-color:#E4C4B8; color:#7A3A28;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>La presencia de una de estas manifestaciones no permite por sí sola establecer un diagnóstico. Son señales que pueden indicar la necesidad de realizar una consulta y una evaluación profesional.</span>
+      </div>
+
+      <h4 style="font-family:'Fraunces',serif; font-weight:600; color:var(--primary-dark); font-size:16px; margin:26px 0 10px;">¿Qué tipo de manifestación es?</h4>
+      <p class="body" style="margin-bottom:14px;">Elegí a qué categoría corresponde cada ejemplo.</p>
+      <div id="pautasAlarmaActividad"></div>
+
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-pautas-de-alarma.pdf" target="_blank">Pautas de alarma, o cuándo puede ser necesario consultar a un/a especialista en salud mental — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata ↗</a></p>
+    </div>
+
+    <!-- ROL DE PROMOTORAS Y PROMOTORES -->
+    <div class="mod-section" id="sec-sm-rol-promotora">
+      <p class="mod-eyebrow">Trabajo territorial</p>
+      <h3>El rol de promotoras y promotores de salud</h3>
+      <p class="body">Todo lo desarrollado en este taller se conecta directamente con el trabajo territorial y comunitario. Desde una perspectiva de derechos, una promotora o un promotor de salud puede:</p>
+      <div class="reflect-box">
+        <ul>
+          <li>Acompañar a las personas y sus familias desde una mirada de derechos.</li>
+          <li>Contribuir a la promoción y prevención en salud mental.</li>
+          <li>Fortalecer los vínculos comunitarios y sociales.</li>
+          <li>Ayudar a disminuir el estigma y la discriminación en su comunidad.</li>
+          <li>Orientar hacia los servicios de salud disponibles.</li>
+          <li>Articular con los equipos de salud.</li>
+          <li>Articular con otros actores comunitarios.</li>
+          <li>Reconocer cuándo una situación requiere la intervención de un equipo de salud.</li>
+        </ul>
+      </div>
+      <div class="pending-note" style="background:var(--clay-light); border-color:#E4C4B8; color:#7A3A28;">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Una promotora o un promotor de salud no está habilitado para diagnosticar, indicar medicamentos ni realizar tratamientos. Su rol es acompañar, informar y orientar — nunca reemplazar al equipo de salud.</span>
+      </div>
+      <p class="section-source">Fuentes de esta información: <a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank">La importancia de pensar la salud mental desde una perspectiva comunitaria — Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021) ↗</a></p>
+    </div>
+
+    <!-- MITO O REALIDAD -->
+    <div class="mod-section" id="sec-sm-mitos">
+      <p class="mod-eyebrow">Juego</p>
+      <h3>¿Mito o realidad?</h3>
+      <p class="body">Leé cada afirmación y elegí lo que te parezca.</p>
+      <div id="smMitosItems"></div>
+    </div>
+
+    <!-- PENSEMOS LA SALUD MENTAL DESDE LA COMUNIDAD -->
+    <div class="mod-section" id="sec-sm-actividad-final">
+      <p class="mod-eyebrow">Actividad final</p>
+      <h3>Pensemos la salud mental desde la comunidad</h3>
+      <p class="body">Leé cada situación y elegí la opción que te parezca que más se acerca a una perspectiva comunitaria de la salud mental.</p>
+      <div id="smActividadFinalItems"></div>
+    </div>
+
+    <!-- CIERRE -->
+    <div class="mod-section" id="sec-sm-cierre">
+      <p class="mod-eyebrow">Para cerrar</p>
+      <h3>Algunas ideas para llevarse de este taller</h3>
+      <div class="reflect-box">
+        <ul>
+          <li>La salud mental es un <strong>proceso</strong>, no un estado fijo.</li>
+          <li>Se aborda mejor desde una <strong>perspectiva integral y comunitaria</strong>, no solo individual o biológica.</li>
+          <li>Las personas con padecimientos mentales son <strong>sujetos de derechos</strong>.</li>
+          <li>El abordaje debe ser <strong>interdisciplinario e intersectorial</strong>, basado en la Atención Primaria de la Salud.</li>
+          <li>La <strong>promoción y la prevención</strong> son parte central del trabajo en salud mental.</li>
+          <li>El objetivo siempre es <strong>fortalecer los lazos sociales</strong> y la <strong>inclusión comunitaria</strong>, no el encierro ni el aislamiento.</li>
+        </ul>
+      </div>
+      <p class="body" style="font-size:13.5px;">Estas ideas atraviesan cada una de las secciones de este taller, y son también la base desde la cual una promotora o un promotor de salud puede acompañar a su comunidad.</p>
+    </div>
+
+    <!-- FUENTES DEL MÓDULO -->
+    <div class="mod-section" id="sec-sm-fuentes" style="padding-bottom:56px;">
+      <p class="mod-eyebrow">Transparencia</p>
+      <h3>Fuentes y bibliografía</h3>
+      <p class="body">Todas las fuentes utilizadas en el módulo Salud Mental.</p>
+
+      <h4 style="font-family:'Fraunces',serif; font-weight:600; color:var(--primary-dark); font-size:15px; margin:20px 0 4px;">Material del taller</h4>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">La importancia de pensar la salud mental desde una perspectiva comunitaria</strong><br>Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021). Material elaborado en el marco de la Diplomatura Universitaria en Promoción y Gestión de la Salud Comunitaria.<br><a href="salud-mental-perspectiva-comunitaria.pdf" target="_blank" style="color:var(--primary-dark);">Ver PDF original ↗</a></p></div>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Salud mental comunitaria</strong><br>Sebastián Murua (2021). Material elaborado en el marco de la Diplomatura Universitaria en Promoción y Gestión de la Salud Comunitaria, Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata.<br><a href="salud-mental-comunitaria-murua.pdf" target="_blank" style="color:var(--primary-dark);">Ver PDF original ↗</a></p></div>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Pautas de alarma, o cuándo puede ser necesario consultar a un/a especialista en salud mental</strong><br>Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata.<br><a href="salud-mental-pautas-de-alarma.pdf" target="_blank" style="color:var(--primary-dark);">Ver PDF original ↗</a></p></div>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis</strong><br>Javier Erro. Primera Vocal / Biblioteca Social Hnos. Quero (2016).<br><a href="salud-mental-saldremos-de-esta.pdf" target="_blank" style="color:var(--primary-dark);">Ver PDF original ↗</a></p></div>
+
+      <h4 style="font-family:'Fraunces',serif; font-weight:600; color:var(--primary-dark); font-size:15px; margin:24px 0 4px;">Normativas en salud mental</h4>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Ley Nacional de Salud Mental N.º 26.657</strong><br><a href="https://www.comisionporlamemoria.org/archivos/cpm/normativa/saludmental/ley_nac_salud_mental_26657.pdf" target="_blank" style="color:var(--primary-dark);">Ir a la fuente oficial ↗</a></p></div>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Decreto 603/2013 — Reglamentación de la Ley N.º 26.657</strong><br><a href="https://www.comisionporlamemoria.org/archivos/cpm/normativa/saludmental/reglamentacion_ley26657.pdf" target="_blank" style="color:var(--primary-dark);">Ir a la fuente oficial ↗</a></p></div>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Ley provincial N.º 14.580 (Buenos Aires)</strong><br><a href="https://www.comisionporlamemoria.org/archivos/cpm/normativa/saludmental/LEY_PROVINCIAL_14580.pdf" target="_blank" style="color:var(--primary-dark);">Ir a la fuente oficial ↗</a></p></div>
+
+      <h4 style="font-family:'Fraunces',serif; font-weight:600; color:var(--primary-dark); font-size:15px; margin:24px 0 4px;">Recursos complementarios</h4>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Revista Anfibia — "La vida después de la locura"</strong><br><a href="https://revistaanfibia.com/ensayo/la-vida-despues-de-locura/" target="_blank" style="color:var(--primary-dark);">Leer la nota ↗</a></p></div>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Revista Anfibia — "Manicomios: decálogo de la denigración"</strong><br><a href="http://revistaanfibia.com/cronica/decalogo-de-la-denigracion/" target="_blank" style="color:var(--primary-dark);">Leer la nota ↗</a></p></div>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Canal Encuentro — "En el medio de la ley, Ley de Salud Mental"</strong><br><a href="http://encuentro.gob.ar/programas/serie/8510/5966" target="_blank" style="color:var(--primary-dark);">Ver programa ↗</a></p></div>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Charla TED — "Psiquiatría, locura y sociedad. Saberes imperfectos", Laura Martín López-Andrade</strong><br><a href="https://www.youtube.com/watch?v=slQQQQSVyJw" target="_blank" style="color:var(--primary-dark);">Ver charla ↗</a></p></div>
+      <div class="source-row"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg><p><strong style="color:var(--primary-dark);">Película "Nise: El corazón de la locura"</strong>, dirigida por Roberto Berliner.</p></div>
+
+      <p class="body" style="margin-top:20px;"><button class="btn-ghost" data-nav="materiales">Ver materiales del taller</button></p>
+    </div>
+  </section>
+
   <!-- MATERIALES -->
   <section class="page" id="page-materiales">
     <div class="section-head" style="padding-top:44px;">
@@ -1948,6 +2950,35 @@
       <div class="material-actions">
         <button class="btn-soft" data-nav="hipertension">Leer en la biblioteca</button>
         <a class="btn-ghost" href="hta-instructivo-toma-presion.pdf" target="_blank" style="text-decoration:none; display:inline-block;">Ver PDF original</a>
+      </div>
+    </div>
+
+    <p class="mod-eyebrow" style="margin-top:40px;">Taller 4 — Salud Mental</p>
+    <div class="material-card">
+      <h3>La importancia de pensar la salud mental desde una perspectiva comunitaria</h3>
+      <p class="meta">Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata · 2021 · Materia 8, Diplomatura Universitaria en Promoción y Gestión de la Salud Comunitaria</p>
+      <p class="desc">Material que desarrolla la salud mental desde una perspectiva integral y comunitaria: su historia normativa, la Ley Nacional de Salud Mental N.º 26.657, los derechos de las personas con padecimientos mentales, el estigma, las modalidades de abordaje y los dispositivos comunitarios. Es la fuente principal del módulo Salud Mental.</p>
+      <div class="material-actions">
+        <button class="btn-soft" data-nav="salud-mental">Leer en la biblioteca</button>
+        <a class="btn-ghost" href="salud-mental-perspectiva-comunitaria.pdf" target="_blank" style="text-decoration:none; display:inline-block;">Ver PDF original</a>
+      </div>
+    </div>
+    <div class="material-card">
+      <h3>Pautas de alarma, o cuándo puede ser necesario consultar a un/a especialista en salud mental</h3>
+      <p class="meta">Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata</p>
+      <p class="desc">Manifestaciones que pueden indicar la necesidad de una consulta en salud mental, organizadas por tipo (físicas, afectivas, cognitivas, del comportamiento, perceptivas y otras), y qué se puede hacer frente a ellas.</p>
+      <div class="material-actions">
+        <button class="btn-soft" data-nav="salud-mental">Leer en la biblioteca</button>
+        <a class="btn-ghost" href="salud-mental-pautas-de-alarma.pdf" target="_blank" style="text-decoration:none; display:inline-block;">Ver PDF original</a>
+      </div>
+    </div>
+    <div class="material-card">
+      <h3>Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis</h3>
+      <p class="meta">Javier Erro · Primera Vocal / Biblioteca Social Hnos. Quero · 2016</p>
+      <p class="desc">Guía pensada para el entorno cercano de una persona que atraviesa una crisis de salud mental: cómo comunicarse, cómo acompañar, y cómo generar apoyo mutuo, desde una perspectiva colectiva y no individualista.</p>
+      <div class="material-actions">
+        <button class="btn-soft" data-nav="salud-mental">Leer en la biblioteca</button>
+        <a class="btn-ghost" href="salud-mental-saldremos-de-esta.pdf" target="_blank" style="text-decoration:none; display:inline-block;">Ver PDF original</a>
       </div>
     </div>
   </section>
@@ -2016,6 +3047,23 @@
     <div class="source-row" style="max-width:640px;">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
       <p><strong style="color:var(--primary-dark);">Hipertensión y embarazo; Interpretación y uso de las nuevas tablas de referencia de presión arterial (PRONAP).</strong> Ministerio de Salud de la Nación Argentina.</p>
+    </div>
+    <p class="mod-eyebrow" style="margin-top:28px;">Taller 4 — Salud Mental</p>
+    <div class="source-row" style="max-width:640px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <p><strong style="color:var(--primary-dark);">La importancia de pensar la salud mental desde una perspectiva comunitaria.</strong> Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata (2021).</p>
+    </div>
+    <div class="source-row" style="max-width:640px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <p><strong style="color:var(--primary-dark);">Pautas de alarma, o cuándo puede ser necesario consultar a un/a especialista en salud mental.</strong> Dirección de Redes Intersectoriales en Salud y Consejo Social, Universidad Nacional de La Plata.</p>
+    </div>
+    <div class="source-row" style="max-width:640px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <p><strong style="color:var(--primary-dark);">Saldremos de esta. Guía de salud mental para el entorno de la persona en crisis.</strong> Javier Erro, Primera Vocal / Biblioteca Social Hnos. Quero (2016).</p>
+    </div>
+    <div class="source-row" style="max-width:640px;">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>
+      <p><strong style="color:var(--primary-dark);">Ley Nacional de Salud Mental N.º 26.657, Decreto 603/2013 y Ley provincial N.º 14.580.</strong> Normativa nacional y provincial argentina.</p>
     </div>
     <div class="empty-state" style="margin-top:24px;">
       <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
@@ -2121,7 +3169,42 @@ const talleres = [
       { titulo: '¿Mito o realidad? (hipertensión)', keywords: ['mito o realidad','hta'], anchor: 'sec-hta-mitos' },
     ]
   },
-  { id: 'taller4', numero: 4, nombre: 'Próximo taller', estado: 'proximamente', descripcion: 'Este módulo se habilita después del taller correspondiente.', subtemas: [] },
+  { id: 'salud-mental', numero: 4, nombre: 'Salud Mental', estado: 'activo', descripcion: 'Una mirada integral y comunitaria de la salud mental, con perspectiva de derechos.',
+    subtemas: [
+      { titulo: '¿Qué entendemos por salud?', keywords: ['salud integral','mirada comunitaria'], anchor: 'sec-sm-salud' },
+      { titulo: '¿Qué entendemos por salud mental?', keywords: ['salud mental','perspectiva comunitaria'], anchor: 'sec-sm-salud-mental' },
+      { titulo: 'La salud mental como campo complejo', keywords: ['campo de la salud mental','psiquiatria','ley 26657','multidisciplinario'], anchor: 'sec-sm-campo-complejo' },
+      { titulo: 'De una mirada centrada en la enfermedad a una perspectiva comunitaria', keywords: ['perspectiva comunitaria','manicomios','promocion','prevencion','participacion','derechos'], anchor: 'sec-sm-mirada-comunitaria' },
+      { titulo: '¿Qué es la salud mental comunitaria?', keywords: ['salud mental comunitaria','redes','vinculos','inclusion social','participacion comunitaria'], anchor: 'sec-sm-que-es-comunitaria' },
+      { titulo: 'Redes, vínculos y participación', keywords: ['redes','vinculos','participacion comunitaria','espacios de encuentro','comedores','asambleas','cooperativas'], anchor: 'sec-sm-redes-vinculos' },
+      { titulo: 'Promoción y prevención en salud mental', keywords: ['promocion','prevencion','inclusion social','condiciones colectivas'], anchor: 'sec-sm-promocion-prevencion' },
+      { titulo: 'Estigma e inclusión', keywords: ['estigma','inclusion','prejuicio','discriminacion','promotoras de salud'], anchor: 'sec-sm-estigma-inclusion' },
+      { titulo: 'Salud mental y derechos', keywords: ['derechos','ley 26657','ley nacional de salud mental','estado','atencion primaria'], anchor: 'sec-sm-derechos-murua' },
+      { titulo: 'El trabajo comunitario en salud mental', keywords: ['interdisciplinario','equipos de salud','promotoras','promotores','redes','articulacion'], anchor: 'sec-sm-trabajo-comunitario' },
+      { titulo: 'Salud mental y crisis', keywords: ['crisis','sufrimiento psiquico','apoyo del entorno'], anchor: 'sec-sm-crisis' },
+      { titulo: 'Antes de acompañar: algunas preguntas', keywords: ['antes de actuar','limites','reflexion'], anchor: 'sec-sm-antes-acompanar' },
+      { titulo: 'Algunas formas de sufrimiento psicológico', keywords: ['delirio','alucinaciones','episodio maniaco','depresion','consumo excesivo de drogas','autolesion','agresividad','sufrimiento psicologico'], anchor: 'sec-sm-formas-sufrimiento' },
+      { titulo: 'La importancia de la comunicación', keywords: ['comunicacion','escuchar','yo me siento','limites del entorno'], anchor: 'sec-sm-comunicacion' },
+      { titulo: 'Recursos para acompañar', keywords: ['pactos de cuidado','grupo de apoyo mutuo','gam','acompanamiento'], anchor: 'sec-sm-recursos' },
+      { titulo: 'Fármacos y salud mental', keywords: ['farmacos','psicofarmacos','efectos secundarios'], anchor: 'sec-sm-farmacos-guia' },
+      { titulo: 'La ayuda profesional', keywords: ['ayuda profesional','segunda opinion','psicologo','psiquiatra'], anchor: 'sec-sm-ayuda-profesional-guia' },
+      { titulo: 'Acompañar sin estar sola/o', keywords: ['vinculo','redes de apoyo','protagonismo','no perder el vinculo'], anchor: 'sec-sm-acompanar-cierre' },
+      { titulo: '¿Cómo se pensó históricamente la salud mental?', keywords: ['historia','ley 22914','manicomios','objeto de proteccion'], anchor: 'sec-sm-historia' },
+      { titulo: 'Personas como sujetos de derechos', keywords: ['derechos','sujetos de derechos','internacion'], anchor: 'sec-sm-derechos' },
+      { titulo: 'Ley Nacional de Salud Mental N.º 26.657', keywords: ['ley 26657','presuncion de capacidad','evaluacion interdisciplinaria'], anchor: 'sec-sm-ley' },
+      { titulo: 'Estereotipos, prejuicios, estigma y discriminación', keywords: ['estigma','discriminacion','prejuicio','estereotipo'], anchor: 'sec-sm-estigma' },
+      { titulo: '¿Cómo se aborda la salud mental?', keywords: ['equipo interdisciplinario','atencion primaria de la salud','lazos sociales'], anchor: 'sec-sm-abordaje' },
+      { titulo: 'Dispositivos de abordaje', keywords: ['dispositivos','casas de convivencia','hospital de dia','cooperativas de trabajo'], anchor: 'sec-sm-dispositivos' },
+      { titulo: 'Consentimiento informado', keywords: ['consentimiento informado','discapacidad'], anchor: 'sec-sm-consentimiento' },
+      { titulo: 'Medicación y tratamientos', keywords: ['medicacion','psicofarmacos','tratamiento'], anchor: 'sec-sm-medicacion' },
+      { titulo: 'Adicciones y salud mental', keywords: ['adicciones','uso problematico de drogas'], anchor: 'sec-sm-adicciones' },
+      { titulo: '¿Cuándo puede ser necesario consultar en salud mental?', keywords: ['pautas de alarma','cuando consultar','sintomas','ideas suicidas'], anchor: 'sec-sm-pautas-alarma' },
+      { titulo: 'El rol de promotoras y promotores de salud', keywords: ['rol de la promotora','rol del promotor','territorial'], anchor: 'sec-sm-rol-promotora' },
+      { titulo: '¿Mito o realidad? (salud mental)', keywords: ['mito o realidad','juego'], anchor: 'sec-sm-mitos' },
+      { titulo: 'Pensemos la salud mental desde la comunidad', keywords: ['actividad final','situaciones comunitarias','perspectiva comunitaria','juego'], anchor: 'sec-sm-actividad-final' },
+      { titulo: 'Ideas para llevarse de este taller', keywords: ['cierre','resumen'], anchor: 'sec-sm-cierre' },
+    ]
+  },
 ];
 
 /* ======================================================
@@ -2774,6 +3857,211 @@ function pintarMedicionActividad(){
 }
 
 /* Mitos y realidades HTA */
+/* Pautas de alarma — actividad de clasificación */
+const manifestacionesCategorias = ['Física','Afectiva','Cognitiva','Del comportamiento','Perceptiva','Otra'];
+const manifestacionesEjemplos = [
+  { texto:'Alteraciones del sueño', categoria:'Física', exp:'Es una manifestación física, según el material de referencia.' },
+  { texto:'Tristeza, angustia, miedo o ansiedad', categoria:'Afectiva', exp:'Son manifestaciones afectivas: tienen que ver con el estado de ánimo.' },
+  { texto:'Dificultad para concentrarse o alteraciones de la memoria', categoria:'Cognitiva', exp:'Son manifestaciones cognitivas: afectan procesos como la atención o la memoria.' },
+  { texto:'Aislamiento o ensimismamiento', categoria:'Del comportamiento', exp:'Es una manifestación del comportamiento, junto con la conducta agresiva, la dificultad para las tareas cotidianas o el consumo problemático de sustancias.' },
+  { texto:'Escuchar voces o ruidos que otras personas no perciben', categoria:'Perceptiva', exp:'Es una alteración perceptiva de tipo sonora. También pueden ser visuales, como ver imágenes.' },
+  { texto:'Pensamientos que se repiten una y otra vez, difíciles de controlar', categoria:'Otra', exp:'El material los agrupa como pensamientos obsesivos, dentro de "otras manifestaciones".' },
+];
+function pintarPautasAlarma(){
+  const cont = document.getElementById('pautasAlarmaActividad');
+  if(!cont) return;
+  cont.innerHTML = manifestacionesEjemplos.map((m,i)=>`
+    <div class="case-card">
+      <p>"${m.texto}"</p>
+      <div class="mod-chips">
+        ${manifestacionesCategorias.map(c=>`<button class="mod-chip" data-manif="${i}" data-manifopt="${c}">${c}</button>`).join('')}
+      </div>
+      <div class="case-reveal" id="manifReveal${i}"></div>
+    </div>`).join('');
+  cont.querySelectorAll('[data-manif]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const m = manifestacionesEjemplos[btn.dataset.manif];
+      const acierto = btn.dataset.manifopt === m.categoria;
+      const rev = document.getElementById('manifReveal'+btn.dataset.manif);
+      rev.innerHTML = `<strong style="color:var(--primary-dark);">${acierto ? 'Correcto' : 'No exactamente'}: es "${m.categoria}".</strong> ${m.exp}`;
+      rev.classList.add('open');
+    });
+  });
+}
+
+/* Algunas formas de sufrimiento psicológico */
+const formasSufrimiento = [
+  { nombre:'Delirio', resumen:'Cuando la persona empieza a expresar ideas que, desde afuera, parecen muy alejadas de una realidad compartida — por ejemplo, sentirse perseguida o vigilada, o creer que tiene una conexión especial con algo divino o un poder fuera de lo común. Detrás de esas ideas suele haber emociones muy intensas, y con frecuencia, bastante malestar.',
+    acompanar:'Lo importante es no tratar de convencer a la persona de lo contrario: al principio, ningún argumento va a bastar. Ayuda más prevenir conductas que puedan ser riesgosas para ella y acompañar con delicadeza, sin darle la razón pero sin discutir, tratando de redirigir hacia algo menos peligroso. En los primeros momentos, lo principal que podemos ofrecer es apoyo emocional: escuchar, tranquilizar y, si hace falta, distraer.' },
+  { nombre:'Alucinaciones', resumen:'Son percepciones que la persona tiene y que las demás personas no comparten: puede escuchar voces, sentir cosas en el cuerpo, notar olores extraños, o ver imágenes que nadie más percibe. Son más comunes de lo que se suele pensar, y afectan a cada persona de manera distinta — algunas saben que es una alucinación, otras la viven como algo completamente real.',
+    acompanar:'Ante todo, mantener la calma: lo último que la persona necesita es que reaccionemos con miedo, agresividad o burla. Tampoco hace falta ser paternalista. Podemos tratar de comprenderla, hablar con ella si quiere hacerlo, ayudarla a tranquilizarse y hacerle sentir que estamos ahí. Si prefiere estar sola, hay que respetarlo, siempre que no haya ningún riesgo.' },
+  { nombre:'Episodio maníaco', resumen:'Forma parte de lo que se llama trastorno bipolar, que consiste, resumidamente, en alternar períodos de depresión con períodos de manía (y también períodos de estabilidad, sin ninguna de las dos cosas). La manía podría definirse como una sensación de euforia constante, con una energía que desborda y una confianza desmedida en que todos los planes van a salir bien. La persona puede emprender acciones arriesgadas en lo económico, legal o de salud, hablar de forma rápida e incontenible, sentir que casi no necesita dormir, y alternar momentos de euforia con momentos de irritabilidad.',
+    acompanar:'El acompañamiento apunta, sobre todo, a frenar en la medida de lo posible las conductas de riesgo, sabiendo que la comunicación puede ser difícil y que seguirle el ritmo a la persona puede resultar agotador. Si no es su primer episodio, ayuda estar atentas a las señales y poder hablarlo con ella con anticipación. Se le puede proponer, con delicadeza y sin imponer, retomar horarios de sueño razonables o moderar ciertas actividades del día.' },
+  { nombre:'Depresión', resumen:'Supone un estado de ánimo bajo, más o menos intenso, que se prolonga en el tiempo. Puede haber baja autoestima, sensación de que el cuerpo "pesa", desmotivación por actividades que antes generaban interés, pesimismo sobre el futuro, y la sensación de que quienes la rodean no la comprenden. El sueño y el apetito pueden aumentar o disminuir de manera notoria. No es "elegir estar triste": es un padecimiento real que merece ser escuchado con respeto, sin frases hechas ni juicios.',
+    acompanar:'Conviene evitar frases como "todo va a estar bien" o "no tenés motivos para estar así": suelen hacer sentir peor a la persona, como si hubiera elegido su malestar. Lo más útil es tratar de comprender lo que siente, escucharla y acompañarla sin entrar en discusiones sobre si su visión es exagerada — para ella, es un sentimiento real. Ayuda proponer, de a poco y negociando cada paso junto con ella, retomar primero actividades cotidianas básicas antes que objetivos más grandes.' },
+  { nombre:'Consumo excesivo de drogas', resumen:'El consumo de drogas, cuando empieza a tomar demasiado protagonismo en la vida de una persona, es probable que esté respondiendo a un sufrimiento psíquico de fondo. No es sencillo determinar cuándo un consumo se volvió excesivo, porque depende de cada situación y cada persona; en general, se cruza una línea cuando la persona deja de decidir libremente cuándo y cuánto consume, incluso a pesar de que le esté generando perjuicios en su salud, su trabajo, su familia u otras áreas de su vida.',
+    acompanar:'Hay que ser cuidadosas para que la persona no se sienta atacada: es común encontrarse con negación al principio, y la conciencia sobre lo que está pasando suele construirse de a poco. Podemos acompañar dando información, haciendo preguntas que inviten a reflexionar, compartiendo recursos, o hablando de otras personas que hayan pasado por algo parecido. Si la persona está dispuesta, se le puede preguntar qué necesita y qué situaciones vive como más riesgosas.' },
+  { nombre:'Autolesión', resumen:'Implica un conjunto amplio de conductas mediante las cuales una persona se causa daño físico a sí misma, de maneras y con intensidades muy distintas. Según la guía, las motivaciones más comunes suelen ser: reducir la intensidad de una emoción desbordante, asegurarse de que se está viva, o sentir algo cuando no se siente nada. Suele generar mucha alarma en el entorno, pero es importante entender que, para quien se autolesiona, esa conducta habitualmente cumple la función de aliviar un malestar muy intenso — por eso nunca debería tratarse como un tema tabú, sino como algo de lo que se puede hablar con apertura, sin juzgar.',
+    acompanar:'Suele generar mucha alarma y ganas de actuar rápido, pero lo más indicado no es tratar de impedirla de forma brusca, sino hablar con la persona: sin juzgar, sin prohibir, tratando de entender qué le está pasando y cómo se siente cuando lo hace. Nunca debería ser un tema tabú — conviene poder hablar de esto con apertura, expresando también las propias preocupaciones. Cuando la situación lo requiera, es importante acompañar hacia la búsqueda de ayuda profesional.' },
+  { nombre:'Agresividad', resumen:'En el campo de la salud mental, la agresividad por parte de la persona con sufrimiento psíquico es poco habitual: de hecho, es bastante más frecuente que esa persona sea agredida, en lugar de agresora. Aun así, en ciertas situaciones puede aparecer, generalmente como expresión de una emoción muy intensa —como la rabia o la desesperación— que en ese momento resulta difícil de canalizar de otra manera.',
+    acompanar:'Conviene buscar que esa emoción se exprese de formas que no dañen a la persona ni a nadie más: preguntarle qué le pasa y qué necesita, dejarla hablar o incluso gritar sin interrumpir ni discutir, sin perder la calma. Ayuda validar lo que siente, alejar aquello que genera conflicto en ese momento y buscar un lugar tranquilo. En general conviene evitar el contacto físico que pueda sentirse como una sujeción. Si la ira va dirigida hacia una misma, puede ser mejor alejarse un rato, avisando antes. Una vez que la situación se calmó, se puede retomar la conversación con más tranquilidad.' },
+];
+function pintarFormasSufrimiento(){
+  const cont = document.getElementById('sufrimientoAccordion');
+  if(!cont) return;
+  cont.innerHTML = formasSufrimiento.map((f,i)=>`
+    <div class="faq-item">
+      <button class="faq-q" data-sufrimiento="${i}">${f.nombre}<svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button>
+      <div class="faq-a" id="sufrimientoA${i}">
+        <p style="margin:0;">${f.resumen}</p>
+        <p style="margin:14px 0 4px;font-weight:600;color:var(--primary-dark);">¿Cómo podemos acompañar?</p>
+        <p style="margin:0;">${f.acompanar}</p>
+      </div>
+    </div>`).join('');
+  cont.querySelectorAll('[data-sufrimiento]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      btn.classList.toggle('open');
+      document.getElementById('sufrimientoA'+btn.dataset.sufrimiento).classList.toggle('open');
+    });
+  });
+}
+
+/* ¿Cómo lo dirías? — Comunicación, Salud Mental */
+const comunicaSituaciones = [
+  { situacion:'Un amigo te cuenta que se siente muy mal, justo cuando vos tenés poco tiempo disponible.',
+    a:'Dejo todo lo que tengo que hacer y me quedo escuchando, aunque no pueda sostenerlo después.',
+    b:'Le digo que me importa lo que me cuenta, que ahora tengo poco tiempo, y le propongo hablar con calma pronto.',
+    mejor:'b', exp:'Ofrecer un apoyo realista y expresar los propios límites de tiempo no es desatender a la persona: ayuda a que el acompañamiento se pueda sostener sin agotarse.' },
+  { situacion:'Alguien te dice que se siente inútil y que no vale para nada.',
+    a:'Le digo: "No digas eso, sos genial, tenés de todo para estar bien".',
+    b:'Le digo que la veo pasándola mal, y le pregunto cómo se siente.',
+    mejor:'b', exp:'Frases como "no tenés motivos para sentirte así" suelen hacer sentir peor a la persona. Escuchar y preguntar, sin intentar convencerla de lo contrario, es lo que la guía recomienda.' },
+  { situacion:'Una persona cercana hizo algo que te hizo sentir mal.',
+    a:'Le digo: "Sos un desconsiderado/a, siempre hacés lo mismo".',
+    b:'Le digo: "Cuando pasó esto, yo me sentí...", y comento cómo me hizo sentir a mí.',
+    mejor:'b', exp:'Hablar desde el "yo me siento" en vez del "vos hacés" permite criticar una conducta puntual sin invalidar a la persona en su totalidad.' },
+];
+function pintarComunicaSituaciones(){
+  const cont = document.getElementById('comunicaSituaciones');
+  if(!cont) return;
+  cont.innerHTML = comunicaSituaciones.map((s,i)=>`
+    <div class="case-card">
+      <p>${s.situacion}</p>
+      <div class="mod-chips">
+        <button class="mod-chip" data-comunica="${i}" data-comunicaopt="a">${s.a}</button>
+        <button class="mod-chip" data-comunica="${i}" data-comunicaopt="b">${s.b}</button>
+      </div>
+      <div class="case-reveal" id="comunicaReveal${i}"></div>
+    </div>`).join('');
+  cont.querySelectorAll('[data-comunica]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const s = comunicaSituaciones[btn.dataset.comunica];
+      const elegido = btn.dataset.comunicaopt;
+      const rev = document.getElementById('comunicaReveal'+btn.dataset.comunica);
+      const acierto = elegido === s.mejor;
+      rev.innerHTML = `<strong style="color:var(--primary-dark);">${acierto ? 'Esta opción favorece más la comunicación.' : 'Puede funcionar, pero hay una opción que favorece más la comunicación.'}</strong> ${s.exp}`;
+      rev.classList.add('open');
+    });
+  });
+}
+
+/* Pensemos la salud mental desde la comunidad — actividad final */
+const smActividadFinal = [
+  { situacion:'Una vecina que atraviesa un momento de mucho malestar dejó de ir al comedor comunitario, donde antes participaba seguido.',
+    opciones:[
+      {letra:'a', texto:'Esperar a que ella se acerque cuando esté mejor, sin decir ni hacer nada.'},
+      {letra:'b', texto:'Comentar entre las vecinas que "está mal de la cabeza", para que todas lo sepan.'},
+      {letra:'c', texto:'Acercarse con cuidado, sin invadir, y hacerle saber que las puertas del comedor siguen abiertas para ella.'},
+    ],
+    correcta:'c',
+    exp:'Sostener el vínculo y la posibilidad de participación, sin presionar ni etiquetar a la persona, es coherente con una mirada comunitaria que prioriza la inclusión y el cuidado de los vínculos.' },
+  { situacion:'Un grupo de promotoras y promotores de salud quiere organizar una actividad para hablar de salud mental en el barrio.',
+    opciones:[
+      {letra:'a', texto:'Invitar solamente a un psiquiatra para que dé una charla sobre diagnósticos.'},
+      {letra:'b', texto:'Armar un espacio de encuentro abierto a la comunidad, para charlar, compartir experiencias y pensar juntas.'},
+      {letra:'c', texto:'No organizar nada, porque la salud mental es un tema que solo le corresponde a los profesionales.'},
+    ],
+    correcta:'b',
+    exp:'La perspectiva comunitaria requiere una mirada interdisciplinaria y la participación de la comunidad: no se trata de reservar el tema a un único saber ni de dejarlo afuera del barrio.' },
+  { situacion:'Un promotor de salud acompaña a una persona que está pensando en pedir ayuda profesional por un momento difícil.',
+    opciones:[
+      {letra:'a', texto:'Decirle directamente qué medicamento debería tomar.'},
+      {letra:'b', texto:'Decidir por ella que tiene que internarse cuanto antes.'},
+      {letra:'c', texto:'Acompañarla a buscar información y, si ella lo decide, ayudarla a acercarse a un centro de salud.'},
+    ],
+    correcta:'c',
+    exp:'Acompañar sin diagnosticar, tratar ni decidir por la persona respeta su lugar como sujeto de derechos, y es justamente el aporte que puede hacer una promotora o un promotor desde su rol.' },
+  { situacion:'En un barrio, varias personas mayores que viven solas comentan que se sienten muy aisladas últimamente.',
+    opciones:[
+      {letra:'a', texto:'Pensar que es un problema de cada una y que no tiene que ver con el barrio.'},
+      {letra:'b', texto:'Organizar, junto con la comunidad, un espacio de encuentro semanal donde puedan participar y encontrarse con otras personas.'},
+      {letra:'c', texto:'Sugerirles que cada una resuelva su soledad por su cuenta.'},
+    ],
+    correcta:'b',
+    exp:'Construir redes y espacios de encuentro es una forma concreta de recuperar la dimensión colectiva del cuidado, en lugar de dejar el aislamiento como un asunto solo individual.' },
+  { situacion:'En una reunión de vecinas y vecinos, alguien dice que no quiere que "esa persona con problemas psiquiátricos" participe de las actividades porque "da miedo".',
+    opciones:[
+      {letra:'a', texto:'Estar de acuerdo y evitar que esa persona participe de las actividades.'},
+      {letra:'b', texto:'Quedarse callada para no generar un conflicto en la reunión.'},
+      {letra:'c', texto:'Plantear con respeto que esa mirada excluye a alguien de la comunidad, y proponer pensar juntas cómo incluirla.'},
+    ],
+    correcta:'c',
+    exp:'Nombrar el prejuicio y proponer la inclusión, en lugar de sostenerlo o dejarlo pasar, es lo que permite evitar que el estigma se traduzca en discriminación.' },
+];
+function pintarSmActividadFinal(){
+  const cont = document.getElementById('smActividadFinalItems');
+  if(!cont) return;
+  cont.innerHTML = smActividadFinal.map((s,i)=>`
+    <div class="case-card">
+      <p>${s.situacion}</p>
+      <div class="mod-chips">
+        ${s.opciones.map(o=>`<button class="mod-chip" data-safinal="${i}" data-safinalopt="${o.letra}">${o.texto}</button>`).join('')}
+      </div>
+      <div class="case-reveal" id="smActividadFinalReveal${i}"></div>
+    </div>`).join('');
+  cont.querySelectorAll('[data-safinal]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const s = smActividadFinal[btn.dataset.safinal];
+      const elegido = btn.dataset.safinalopt;
+      const rev = document.getElementById('smActividadFinalReveal'+btn.dataset.safinal);
+      const acierto = elegido === s.correcta;
+      rev.innerHTML = `<strong style="color:var(--primary-dark);">${acierto ? 'Esa es la opción que más se acerca a una perspectiva comunitaria.' : 'Puede ser una reacción posible, pero hay una opción que se acerca más a una perspectiva comunitaria.'}</strong> ${s.exp}`;
+      rev.classList.add('open');
+    });
+  });
+}
+
+/* Mito o realidad — Salud Mental */
+const smMitos = [
+  { afirmacion:'Un diagnóstico de salud mental implica automáticamente incapacidad.', resp:'Mito', exp:'La existencia de un diagnóstico, por sí sola, no permite presumir riesgo de daño ni incapacidad. Eso solo puede surgir de una evaluación interdisciplinaria de cada situación particular.' },
+  { afirmacion:'Las personas con padecimientos mentales son sujetos de derechos.', resp:'Realidad', exp:'Es uno de los cambios centrales que introdujo la Ley Nacional de Salud Mental N.º 26.657 en 2010: pasar de considerarlas objeto de protección a reconocerlas como sujetos de derechos.' },
+  { afirmacion:'La atención puede estar a cargo de equipos interdisciplinarios.', resp:'Realidad', exp:'La ley propone que la atención esté a cargo de un equipo que puede incluir psicología, psiquiatría, trabajo social, enfermería, terapia ocupacional y otras disciplinas pertinentes.' },
+  { afirmacion:'La medicación puede utilizarse como castigo.', resp:'Mito', exp:'La medicación debe usarse exclusivamente con fines terapéuticos. Nunca como castigo, ni por conveniencia de terceros, ni para suplir acompañamiento terapéutico.' },
+  { afirmacion:'Los dispositivos comunitarios forman parte de las estrategias de abordaje.', resp:'Realidad', exp:'La ley promueve dispositivos como consultas ambulatorias, casas de convivencia, hospitales de día o cooperativas de trabajo, entre otros, priorizando la inclusión por sobre el encierro.' },
+  { afirmacion:'El estigma puede contribuir a la discriminación.', resp:'Realidad', exp:'Cuando el estigma se traduce en acciones concretas de rechazo hacia una persona o un grupo, eso es discriminación. Por eso es importante problematizar las ideas arraigadas sobre salud mental.' },
+];
+function pintarSmMitos(){
+  const cont = document.getElementById('smMitosItems');
+  if(!cont) return;
+  cont.innerHTML = smMitos.map((m,i)=>`
+    <div class="case-card">
+      <p>"${m.afirmacion}"</p>
+      <div class="mod-chips">
+        <button class="mod-chip" data-smmito="${i}" data-smopt="Mito">Mito</button>
+        <button class="mod-chip" data-smmito="${i}" data-smopt="Realidad">Realidad</button>
+      </div>
+      <div class="case-reveal" id="smMitoReveal${i}"></div>
+    </div>`).join('');
+  cont.querySelectorAll('[data-smmito]').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const m = smMitos[btn.dataset.smmito];
+      const rev = document.getElementById('smMitoReveal'+btn.dataset.smmito);
+      rev.innerHTML = `<strong style="color:var(--primary-dark);">${m.resp}.</strong> ${m.exp}`;
+      rev.classList.add('open');
+    });
+  });
+}
+
 const htaMitos = [
   { afirmacion:'La hipertensión siempre produce dolor de cabeza.', resp:'Mito', exp:'La mayoría de las personas con hipertensión no tiene ningún síntoma. El dolor de cabeza no es un indicador confiable.' },
   { afirmacion:'Si me siento bien, no necesito controlar mi presión.', resp:'Mito', exp:'Sentirse bien no garantiza tener la presión en valores adecuados, porque la hipertensión suele ser silenciosa.' },
@@ -3034,6 +4322,104 @@ function buscar(query){
   });
 }
 
+/*
+  Contactos de emergencia, asistencia y salud mental. Datos centralizados: cada número, horario
+  y fuente se escribe UNA sola vez acá. Regla: un horario, un dato de gratuidad o un alcance solo
+  se muestra si pudo verificarse en una fuente oficial; si no, el campo se omite o se aclara.
+*/
+const FUENTE_EMERGENCIAS = { nombre:'Argentina.gob.ar — Emergencias', url:'https://www.argentina.gob.ar/tema/emergencias' };
+const FUENTE_PBA_TELEFONOS = { nombre:'Gobierno de la Provincia de Buenos Aires — Teléfonos útiles', url:'https://portal.gba.gob.ar/telefonos' };
+
+const contactosAyuda = [
+  { grupo:'🚨 Emergencias', contactos:[
+    { numero:'911', tel:'911', ambito:'Nacional',
+      nombre:'Central de Emergencias Nacional',
+      sirve:'Para situaciones que requieren intervención inmediata: pedir una ambulancia de emergencias o la presencia de la policía.',
+      fuente:[FUENTE_EMERGENCIAS, FUENTE_PBA_TELEFONOS] },
+    { numero:'107', tel:'107', ambito:'Nacional · Provincia de Buenos Aires',
+      nombre:'SAME — Emergencias médicas',
+      sirve:'Para solicitar asistencia médica de urgencia (ambulancia ante una emergencia).',
+      nota:'Servicio disponible en la Ciudad de Buenos Aires y en localidades de la Provincia de Buenos Aires.',
+      fuente:[FUENTE_EMERGENCIAS, FUENTE_PBA_TELEFONOS] }
+  ]},
+  { grupo:'🧠 Salud mental', contactos:[
+    { numero:'0800-999-0091', tel:'08009990091', ambito:'Nacional',
+      nombre:'Línea Nacional de Orientación y Apoyo en la Urgencia de Salud Mental',
+      sirve:'Para situaciones de urgencia o crisis de salud mental.',
+      horario:'Las 24 horas, los 365 días del año.',
+      gratuita:'Atención gratuita y confidencial.',
+      fuente:[{ nombre:'Argentina.gob.ar — Dispositivo 0800', url:'https://www.argentina.gob.ar/dispositivo-0800' }] },
+    { numero:'0800-222-5462', tel:'08002225462', ambito:'Provincia de Buenos Aires',
+      nombre:'Línea de acompañamiento y orientación en Salud Mental de la Provincia de Buenos Aires',
+      sirve:'Atención y acompañamiento a personas que requieran asistencia o derivación en salud mental.',
+      horario:'Lunes a viernes de 8 a 24 hs. y fines de semana de 10 a 22 hs.',
+      nota:'El Gobierno de la Provincia anunció el 8 de septiembre de 2026 que la línea pasará a funcionar las 24 horas, todos los días. Verificá el horario vigente en el sitio oficial.',
+      gratuita:'Gratuita.',
+      fuente:[{ nombre:'Ministerio de Salud de la Provincia de Buenos Aires', url:'https://www.ms.gba.gov.ar/sitios/saludmental/red-de-dispositivos-de-salud-mental-y-consumo-problematico-con-base-en-la-comunidad/' },
+              { nombre:'Gobierno de la Provincia de Buenos Aires (8/9/2026)', url:'https://www.gba.gob.ar/comunicacion_publica/gacetillas/kicillof_present%C3%B3_el_plan_provincial_para_fortalecer_la_prevenci%C3%B3n_y' }] }
+  ]},
+  { grupo:'💬 Prevención del suicidio', contactos:[
+    { numero:'135', tel:'135', ambito:'Nacional',
+      nombre:'Línea de prevención del suicidio',
+      sirve:'Si vos o alguien cercano está pasando por una crisis emocional de cualquier tipo, podés pedir asistencia.',
+      horario:'Según el propio servicio: de 8:00 a 0:00.',
+      gratuita:'Según el propio servicio, es gratuita desde Capital y Gran Buenos Aires.',
+      nota:'Argentina.gob.ar incluye el 135 entre los números de emergencia, pero no informa su horario ni su alcance. Los datos de horario y gratuidad son los que publica el propio servicio, el Centro de Asistencia al Suicida, una organización sin fines de lucro atendida por voluntarias y voluntarios (no es una línea estatal). Fuera de ese horario, podés llamar al 0800-999-0091, que atiende las 24 horas.',
+      fuente:[FUENTE_EMERGENCIAS, { nombre:'Centro de Asistencia al Suicida (información del propio servicio)', url:'https://www.asistenciaalsuicida.org.ar/horarios-de-atencion' }] }
+  ]},
+  { grupo:'🍃 Consumos problemáticos', contactos:[
+    { numero:'141', tel:'141', ambito:'Nacional',
+      nombre:'SEDRONAR',
+      sirve:'Orientación, escucha y acompañamiento ante consumos problemáticos de sustancias, contenidos digitales y ludopatía.',
+      horario:'Las 24 horas, los 365 días del año.',
+      gratuita:'Gratuita.',
+      fuente:[{ nombre:'Argentina.gob.ar — Línea 141 (SEDRONAR)', url:'https://www.argentina.gob.ar/latiendo/beneficios-y-canales-de-atencion/linea-141-sedronar' }] }
+  ]},
+  { grupo:'♀️ Violencias de género', contactos:[
+    { numero:'144', tel:'144', ambito:'Nacional · Provincia de Buenos Aires',
+      nombre:'Línea de atención y asesoramiento ante violencia por motivos de género',
+      sirve:'Información, contención y asesoramiento ante situaciones de violencia por motivos de género.',
+      horario:'Las 24 horas, los 365 días del año.',
+      gratuita:'Gratuita y confidencial.',
+      fuente:[{ nombre:'Argentina.gob.ar — Línea 144', url:'https://www.argentina.gob.ar/generos/linea-144' },
+              { nombre:'Gobierno de la Provincia de Buenos Aires — Línea 144', url:'https://www.gba.gob.ar/node/26906' }] }
+  ]},
+  { grupo:'👶 Niñas, niños y adolescentes', contactos:[
+    { numero:'102', tel:'102', ambito:'Nacional',
+      nombre:'Línea de atención para niñas, niños y adolescentes',
+      sirve:'Escucha, contención y orientación para niñas, niños y adolescentes. También pueden llamar personas adultas ante situaciones que vulneren sus derechos.',
+      gratuita:'Gratuita y confidencial.',
+      nota:'No es una línea de emergencia: ante una situación urgente, llamá al 911. El servicio está a cargo de equipos de cada provincia y no encontramos en la fuente oficial un horario para la Provincia de Buenos Aires.',
+      fuente:[{ nombre:'Argentina.gob.ar — Línea 102', url:'https://www.argentina.gob.ar/capital-humano/familia/ninez-y-familia/linea-102' }] }
+  ]}
+];
+
+function tarjetaContactoAyuda(c){
+  const fuenteHtml = c.fuente.map(f => `<a href="${f.url}" target="_blank" rel="noopener">${f.nombre} ↗</a>`).join(' · ');
+  return `
+    <div class="compare-card nueva" style="text-align:left;">
+      <p style="margin:0 0 4px; font-size:12px; font-weight:700; letter-spacing:.02em; text-transform:uppercase; color:var(--primary-dark);">${c.ambito}</p>
+      <h4 style="margin:0 0 4px; font-size:22px;">${c.numero}</h4>
+      <p style="margin:0 0 8px; font-size:13.5px; font-weight:700; color:var(--primary-dark);">${c.nombre}</p>
+      <p style="margin:0 0 6px; font-size:13.5px;">${c.sirve}</p>
+      ${c.horario ? `<p style="margin:0 0 6px; font-size:13.5px;">🕒 ${c.horario}</p>` : ''}
+      ${c.gratuita ? `<p style="margin:0 0 6px; font-size:13.5px;">✅ ${c.gratuita}</p>` : ''}
+      ${c.nota ? `<p style="margin:0 0 6px; font-size:12.5px; color:var(--ink-soft);">${c.nota}</p>` : ''}
+      <div style="margin-top:10px;"><a class="btn-soft" href="tel:${c.tel}" style="text-decoration:none;">📞 Llamar al ${c.numero}</a></div>
+      <p style="margin:12px 0 0; font-size:11.5px; color:var(--ink-soft);">Fuente: ${fuenteHtml}</p>
+    </div>`;
+}
+
+function pintarAyudaDetalle(){
+  const cont = document.getElementById('ayudaDetalle');
+  if(!cont) return;
+  cont.innerHTML = contactosAyuda.map(g => `
+    <div>
+      <h4 style="font-family:'Fraunces',serif; font-weight:600; font-size:16px; color:var(--primary-dark); margin:0;">${g.grupo}</h4>
+      <div class="compare-grid" style="max-width:none; margin-top:12px;">${g.contactos.map(tarjetaContactoAyuda).join('')}</div>
+    </div>`).join('');
+}
+
 document.getElementById('searchForm').addEventListener('submit', (e)=>{
   e.preventDefault();
   buscar(document.getElementById('searchInput').value);
@@ -3075,6 +4461,12 @@ pintarBarrerasHta();
 pintarMedicionMomentos();
 pintarMedicionActividad();
 pintarHtaMitos();
+pintarSmMitos();
+pintarSmActividadFinal();
+pintarAyudaDetalle();
+pintarPautasAlarma();
+pintarFormasSufrimiento();
+pintarComunicaSituaciones();
 pintarLecturaMediciones();
 pintarJornada();
 pintarGlosario();
